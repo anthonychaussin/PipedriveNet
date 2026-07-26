@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="PipedriveNet.Tests/PipedriveNet.Tests.csproj" />
+  <Project Path="PipedriveNet/PipedriveNet.csproj" />
+</Solution>

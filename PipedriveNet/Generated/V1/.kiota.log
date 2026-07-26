@@ -1,0 +1,6 @@
+Warning: KiotaBuilder OpenAPI warning: #/paths/~1channels/post/requestBody/content/application~1json/schema/properties/avatar_url - The format url is not supported by Kiota for the type String and the string type will be used.
+Warning: KiotaBuilder OpenAPI warning: #/paths/~1channels/post/responses/200/content/application~1json/schema/properties/data/properties/provider_channel_id - The format string is not supported by Kiota for the type String and the string type will be used.
+Warning: KiotaBuilder OpenAPI warning: #/paths/~1channels~1messages~1receive/post/requestBody/content/application~1json/schema/properties/conversation_link - The format url is not supported by Kiota for the type String and the string type will be used.
+Warning: KiotaBuilder OpenAPI warning: #/paths/~1channels~1messages~1receive/post/responses/200/content/application~1json/schema/properties/data/properties/conversation_link - The format url is not supported by Kiota for the type String and the string type will be used.
+Warning: KiotaBuilder Could not create error type for 404 in getPermissionSet
+Warning: KiotaBuilder Could not create error type for 404 in getPermissionSetAssignments
