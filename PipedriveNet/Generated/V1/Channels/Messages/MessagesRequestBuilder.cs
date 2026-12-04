@@ -16,6 +16,7 @@ namespace PipedriveNet.Generated.V1.Channels.Messages
     public partial class MessagesRequestBuilder : BaseRequestBuilder
     {
         /// <summary>The receive property</summary>
+        [Obsolete("")]
         public global::PipedriveNet.Generated.V1.Channels.Messages.Receive.ReceiveRequestBuilder Receive
         {
             get => new global::PipedriveNet.Generated.V1.Channels.Messages.Receive.ReceiveRequestBuilder(PathParameters, RequestAdapter);
