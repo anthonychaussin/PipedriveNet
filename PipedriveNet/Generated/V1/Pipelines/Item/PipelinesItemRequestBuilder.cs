@@ -23,6 +23,7 @@ namespace PipedriveNet.Generated.V1.Pipelines.Item
             get => new global::PipedriveNet.Generated.V1.Pipelines.Item.Conversion_statistics.Conversion_statisticsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The deals property</summary>
+        [Obsolete("")]
         public global::PipedriveNet.Generated.V1.Pipelines.Item.Deals.DealsRequestBuilder Deals
         {
             get => new global::PipedriveNet.Generated.V1.Pipelines.Item.Deals.DealsRequestBuilder(PathParameters, RequestAdapter);
