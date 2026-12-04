@@ -100,6 +100,14 @@ namespace PipedriveNet.Generated.V2.Persons.Item
         #pragma warning disable CS1591
         Doi_status,
         #pragma warning restore CS1591
+        [EnumMember(Value = "track_open")]
+        #pragma warning disable CS1591
+        Track_open,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "track_click")]
+        #pragma warning disable CS1591
+        Track_click,
+        #pragma warning restore CS1591
         [EnumMember(Value = "smart_bcc_email")]
         #pragma warning disable CS1591
         Smart_bcc_email,
