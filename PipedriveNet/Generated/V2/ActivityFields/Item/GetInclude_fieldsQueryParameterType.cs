@@ -12,5 +12,13 @@ namespace PipedriveNet.Generated.V2.ActivityFields.Item
         #pragma warning disable CS1591
         Ui_visibility,
         #pragma warning restore CS1591
+        [EnumMember(Value = "required_on_creation")]
+        #pragma warning disable CS1591
+        Required_on_creation,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "required_on_completion")]
+        #pragma warning disable CS1591
+        Required_on_completion,
+        #pragma warning restore CS1591
     }
 }
