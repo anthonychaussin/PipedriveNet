@@ -58,7 +58,7 @@ tags:
       Leads are potential deals stored in Leads Inbox before they are archived or converted to a deal. Each lead needs to be named (using the `title` field) and be linked to a person or an organization. In addition to that, a lead can contain most of the fields a deal can (such as `value` or `expected_close_date`).
   - name: LegacyTeams
     description: |
-      Legacy teams allow you to form groups of users withing the organization for more efficient management. Previously Legacy Teams were called Teams and occupied the `v1/teams*` path. They're being deprecated because we are preparing for an upgraded version of the Teams API, which requires migrating the current functionality to a new path URL `v1/legacyTeams*`. The functionality and [OAuth scopes](https://pipedrive.readme.io/docs/marketplace-scopes-and-permissions-explanations) of all the Teams API endpoints will remain the same.
+      Legacy teams allow you to form groups of users within the organization for more efficient management. Previously Legacy Teams were called Teams and occupied the `v1/teams*` path. The current functionality is available at the `v1/legacyTeams*` path. The functionality and [OAuth scopes](https://pipedrive.readme.io/docs/marketplace-scopes-and-permissions-explanations) of all the Teams API endpoints remain the same.
   - name: Mailbox
     description: |
       Mailbox was designed to be the email control hub inside Pipedrive. Pipedrive supports all major providers (including Gmail, Outlook and also custom IMAP/SMTP). There are 2 options for syncing user emails: 2-way sync: Mail Connection is established with the mail provider (example Gmail). There can be only 1 active Mail Connection per user in company. 1-way sync: SmartBCC feature which stores the copies of email messages to Pipedrive by adding the SmartBCC specific address to mail recipients.
@@ -2658,7 +2658,7 @@ paths:
                                   type: string
                                   description: The email of the deal creator
                                 has_pic:
-                                  type: boolean
+                                  type: integer
                                   description: If the creator has a picture or not
                                 pic_hash:
                                   type: string
@@ -2702,6 +2702,8 @@ paths:
                                       description: The ID of the user
                             person_id:
                               title: dealPersonDataWithId
+                              type: object
+                              nullable: true
                               allOf:
                                 - type: object
                                   description: The person who is associated with the deal
@@ -2752,6 +2754,8 @@ paths:
                                       description: The ID of the person associated with the deal
                             org_id:
                               title: DealOrganizationDataWithId
+                              type: object
+                              nullable: true
                               allOf:
                                 - type: object
                                   description: The organization which is associated with the deal
@@ -2799,9 +2803,11 @@ paths:
                               description: The creation date and time of the deal
                             update_time:
                               type: string
+                              nullable: true
                               description: The last updated date and time of the deal
                             stage_change_time:
                               type: string
+                              nullable: true
                               description: The last updated date and time of the deal stage
                             active:
                               type: boolean
@@ -2821,9 +2827,11 @@ paths:
                               description: The success probability percentage of the deal
                             next_activity_date:
                               type: string
+                              nullable: true
                               description: The date of the next activity associated with the deal
                             next_activity_time:
                               type: string
+                              nullable: true
                               description: The time of the next activity associated with the deal
                             next_activity_id:
                               type: integer
@@ -2853,12 +2861,15 @@ paths:
                               description: The ID of the pipeline associated with the deal
                             won_time:
                               type: string
+                              nullable: true
                               description: The date and time of changing the deal status as won
                             first_won_time:
                               type: string
+                              nullable: true
                               description: The date and time of the first time changing the deal status as won
                             lost_time:
                               type: string
+                              nullable: true
                               description: The date and time of changing the deal status as lost
                             products_count:
                               type: integer
@@ -2890,36 +2901,46 @@ paths:
                             expected_close_date:
                               type: string
                               format: date
+                              nullable: true
                               description: The expected close date of the deal
                             last_incoming_mail_time:
                               type: string
+                              nullable: true
                               description: The date and time of the last incoming email associated with the deal
                             last_outgoing_mail_time:
                               type: string
+                              nullable: true
                               description: The date and time of the last outgoing email associated with the deal
                             label:
                               type: string
+                              nullable: true
                               description: The label or multiple labels assigned to the deal
                             stage_order_nr:
                               type: integer
                               description: The order number of the deal stage associated with the deal
                             person_name:
                               type: string
+                              nullable: true
                               description: The name of the person associated with the deal
                             org_name:
                               type: string
+                              nullable: true
                               description: The name of the organization associated with the deal
                             next_activity_subject:
                               type: string
+                              nullable: true
                               description: The subject of the next activity associated with the deal
                             next_activity_type:
                               type: string
+                              nullable: true
                               description: The type of the next activity associated with the deal
                             next_activity_duration:
                               type: string
+                              nullable: true
                               description: The duration of the next activity associated with the deal
                             next_activity_note:
                               type: string
+                              nullable: true
                               description: The note of the next activity associated with the deal
                             formatted_value:
                               type: string
@@ -3170,7 +3191,7 @@ paths:
                       id: 8877
                       name: Creator
                       email: john.doe@pipedrive.com
-                      has_pic: false
+                      has_pic: 0
                       pic_hash: null
                       active_flag: true
                       value: 8877
@@ -3715,9 +3736,11 @@ paths:
                                   description: The ID of the user
                                 person_id:
                                   type: integer
+                                  nullable: true
                                   description: The ID of the person associated with the deal
                                 org_id:
                                   type: integer
+                                  nullable: true
                                   description: The ID of the organization associated with the deal
                             - title: baseDeal
                               type: object
@@ -3739,9 +3762,11 @@ paths:
                                   description: The creation date and time of the deal
                                 update_time:
                                   type: string
+                                  nullable: true
                                   description: The last updated date and time of the deal
                                 stage_change_time:
                                   type: string
+                                  nullable: true
                                   description: The last updated date and time of the deal stage
                                 active:
                                   type: boolean
@@ -3761,9 +3786,11 @@ paths:
                                   description: The success probability percentage of the deal
                                 next_activity_date:
                                   type: string
+                                  nullable: true
                                   description: The date of the next activity associated with the deal
                                 next_activity_time:
                                   type: string
+                                  nullable: true
                                   description: The time of the next activity associated with the deal
                                 next_activity_id:
                                   type: integer
@@ -3793,12 +3820,15 @@ paths:
                                   description: The ID of the pipeline associated with the deal
                                 won_time:
                                   type: string
+                                  nullable: true
                                   description: The date and time of changing the deal status as won
                                 first_won_time:
                                   type: string
+                                  nullable: true
                                   description: The date and time of the first time changing the deal status as won
                                 lost_time:
                                   type: string
+                                  nullable: true
                                   description: The date and time of changing the deal status as lost
                                 products_count:
                                   type: integer
@@ -3830,36 +3860,46 @@ paths:
                                 expected_close_date:
                                   type: string
                                   format: date
+                                  nullable: true
                                   description: The expected close date of the deal
                                 last_incoming_mail_time:
                                   type: string
+                                  nullable: true
                                   description: The date and time of the last incoming email associated with the deal
                                 last_outgoing_mail_time:
                                   type: string
+                                  nullable: true
                                   description: The date and time of the last outgoing email associated with the deal
                                 label:
                                   type: string
+                                  nullable: true
                                   description: The label or multiple labels assigned to the deal
                                 stage_order_nr:
                                   type: integer
                                   description: The order number of the deal stage associated with the deal
                                 person_name:
                                   type: string
+                                  nullable: true
                                   description: The name of the person associated with the deal
                                 org_name:
                                   type: string
+                                  nullable: true
                                   description: The name of the organization associated with the deal
                                 next_activity_subject:
                                   type: string
+                                  nullable: true
                                   description: The subject of the next activity associated with the deal
                                 next_activity_type:
                                   type: string
+                                  nullable: true
                                   description: The type of the next activity associated with the deal
                                 next_activity_duration:
                                   type: string
+                                  nullable: true
                                   description: The duration of the next activity associated with the deal
                                 next_activity_note:
                                   type: string
+                                  nullable: true
                                   description: The note of the next activity associated with the deal
                                 formatted_value:
                                   type: string
@@ -4187,9 +4227,11 @@ paths:
                                   description: The ID of the user
                                 person_id:
                                   type: integer
+                                  nullable: true
                                   description: The ID of the person associated with the deal
                                 org_id:
                                   type: integer
+                                  nullable: true
                                   description: The ID of the organization associated with the deal
                             - title: baseDeal
                               type: object
@@ -4211,9 +4253,11 @@ paths:
                                   description: The creation date and time of the deal
                                 update_time:
                                   type: string
+                                  nullable: true
                                   description: The last updated date and time of the deal
                                 stage_change_time:
                                   type: string
+                                  nullable: true
                                   description: The last updated date and time of the deal stage
                                 active:
                                   type: boolean
@@ -4233,9 +4277,11 @@ paths:
                                   description: The success probability percentage of the deal
                                 next_activity_date:
                                   type: string
+                                  nullable: true
                                   description: The date of the next activity associated with the deal
                                 next_activity_time:
                                   type: string
+                                  nullable: true
                                   description: The time of the next activity associated with the deal
                                 next_activity_id:
                                   type: integer
@@ -4265,12 +4311,15 @@ paths:
                                   description: The ID of the pipeline associated with the deal
                                 won_time:
                                   type: string
+                                  nullable: true
                                   description: The date and time of changing the deal status as won
                                 first_won_time:
                                   type: string
+                                  nullable: true
                                   description: The date and time of the first time changing the deal status as won
                                 lost_time:
                                   type: string
+                                  nullable: true
                                   description: The date and time of changing the deal status as lost
                                 products_count:
                                   type: integer
@@ -4302,36 +4351,46 @@ paths:
                                 expected_close_date:
                                   type: string
                                   format: date
+                                  nullable: true
                                   description: The expected close date of the deal
                                 last_incoming_mail_time:
                                   type: string
+                                  nullable: true
                                   description: The date and time of the last incoming email associated with the deal
                                 last_outgoing_mail_time:
                                   type: string
+                                  nullable: true
                                   description: The date and time of the last outgoing email associated with the deal
                                 label:
                                   type: string
+                                  nullable: true
                                   description: The label or multiple labels assigned to the deal
                                 stage_order_nr:
                                   type: integer
                                   description: The order number of the deal stage associated with the deal
                                 person_name:
                                   type: string
+                                  nullable: true
                                   description: The name of the person associated with the deal
                                 org_name:
                                   type: string
+                                  nullable: true
                                   description: The name of the organization associated with the deal
                                 next_activity_subject:
                                   type: string
+                                  nullable: true
                                   description: The subject of the next activity associated with the deal
                                 next_activity_type:
                                   type: string
+                                  nullable: true
                                   description: The type of the next activity associated with the deal
                                 next_activity_duration:
                                   type: string
+                                  nullable: true
                                   description: The duration of the next activity associated with the deal
                                 next_activity_note:
                                   type: string
+                                  nullable: true
                                   description: The note of the next activity associated with the deal
                                 formatted_value:
                                   type: string
@@ -4698,9 +4757,11 @@ paths:
                             description: The ID of the user
                           person_id:
                             type: integer
+                            nullable: true
                             description: The ID of the person associated with the deal
                           org_id:
                             type: integer
+                            nullable: true
                             description: The ID of the organization associated with the deal
                       - title: baseDeal
                         type: object
@@ -4722,9 +4783,11 @@ paths:
                             description: The creation date and time of the deal
                           update_time:
                             type: string
+                            nullable: true
                             description: The last updated date and time of the deal
                           stage_change_time:
                             type: string
+                            nullable: true
                             description: The last updated date and time of the deal stage
                           active:
                             type: boolean
@@ -4744,9 +4807,11 @@ paths:
                             description: The success probability percentage of the deal
                           next_activity_date:
                             type: string
+                            nullable: true
                             description: The date of the next activity associated with the deal
                           next_activity_time:
                             type: string
+                            nullable: true
                             description: The time of the next activity associated with the deal
                           next_activity_id:
                             type: integer
@@ -4776,12 +4841,15 @@ paths:
                             description: The ID of the pipeline associated with the deal
                           won_time:
                             type: string
+                            nullable: true
                             description: The date and time of changing the deal status as won
                           first_won_time:
                             type: string
+                            nullable: true
                             description: The date and time of the first time changing the deal status as won
                           lost_time:
                             type: string
+                            nullable: true
                             description: The date and time of changing the deal status as lost
                           products_count:
                             type: integer
@@ -4813,36 +4881,46 @@ paths:
                           expected_close_date:
                             type: string
                             format: date
+                            nullable: true
                             description: The expected close date of the deal
                           last_incoming_mail_time:
                             type: string
+                            nullable: true
                             description: The date and time of the last incoming email associated with the deal
                           last_outgoing_mail_time:
                             type: string
+                            nullable: true
                             description: The date and time of the last outgoing email associated with the deal
                           label:
                             type: string
+                            nullable: true
                             description: The label or multiple labels assigned to the deal
                           stage_order_nr:
                             type: integer
                             description: The order number of the deal stage associated with the deal
                           person_name:
                             type: string
+                            nullable: true
                             description: The name of the person associated with the deal
                           org_name:
                             type: string
+                            nullable: true
                             description: The name of the organization associated with the deal
                           next_activity_subject:
                             type: string
+                            nullable: true
                             description: The subject of the next activity associated with the deal
                           next_activity_type:
                             type: string
+                            nullable: true
                             description: The type of the next activity associated with the deal
                           next_activity_duration:
                             type: string
+                            nullable: true
                             description: The duration of the next activity associated with the deal
                           next_activity_note:
                             type: string
+                            nullable: true
                             description: The note of the next activity associated with the deal
                           formatted_value:
                             type: string
@@ -5247,9 +5325,14 @@ paths:
             type: string
         - in: query
           name: items
-          description: 'A comma-separated string for filtering out item specific updates. (Possible values - call, activity, plannedActivity, change, note, deal, file, dealChange, personChange, organizationChange, follower, dealFollower, personFollower, organizationFollower, participant, comment, mailMessage, mailMessageWithAttachment, invoice, document, marketing_campaign_stat, marketing_status_change).'
+          description: 'A comma-separated string for filtering out item specific updates. (Possible values - call, activity, plannedActivity, change, note, deal, file, dealChange, personChange, organizationChange, follower, dealFollower, personFollower, organizationFollower, participant, comment, mailMessage, mailMessageWithAttachment, invoice, document, marketing_campaign_stat, marketing_status_change, email_tracking_preference_change).'
           schema:
-            type: string
+            type: array
+            uniqueItems: true
+            items:
+              type: string
+          style: form
+          explode: false
       responses:
         '200':
           description: Get the deal updates
@@ -5493,6 +5576,7 @@ paths:
                       active_flag: true
                       update_time: '2020-08-08 12:37:56'
                       update_user_id: 5596
+                      outcome: 101
                       gcal_event_id: ''
                       google_calendar_id: ''
                       google_calendar_etag: ''
@@ -6053,9 +6137,11 @@ paths:
                                           linked_person_id:
                                             description: ID of the linked person to the mail message
                                             type: integer
+                                            nullable: true
                                           linked_person_name:
                                             description: Name of the linked person to the mail message
                                             type: string
+                                            nullable: true
                                           mail_message_party_id:
                                             description: ID of the mail message participant
                                             type: integer
@@ -6077,9 +6163,11 @@ paths:
                                           linked_person_id:
                                             description: ID of the linked person to the mail message
                                             type: integer
+                                            nullable: true
                                           linked_person_name:
                                             description: Name of the linked person to the mail message
                                             type: string
+                                            nullable: true
                                           mail_message_party_id:
                                             description: ID of the mail message participant
                                             type: integer
@@ -6101,9 +6189,11 @@ paths:
                                           linked_person_id:
                                             description: ID of the linked person to the mail message
                                             type: integer
+                                            nullable: true
                                           linked_person_name:
                                             description: Name of the linked person to the mail message
                                             type: string
+                                            nullable: true
                                           mail_message_party_id:
                                             description: ID of the mail message participant
                                             type: integer
@@ -6125,9 +6215,11 @@ paths:
                                           linked_person_id:
                                             description: ID of the linked person to the mail message
                                             type: integer
+                                            nullable: true
                                           linked_person_name:
                                             description: Name of the linked person to the mail message
                                             type: string
+                                            nullable: true
                                           mail_message_party_id:
                                             description: ID of the mail message participant
                                             type: integer
@@ -6179,6 +6271,7 @@ paths:
                                             - 1
                                     draft:
                                       type: string
+                                      nullable: true
                                       description: 'If the mail message has a draft status then the value is the mail message object as JSON formatted string, otherwise `null`.'
                                     draft_flag:
                                       description: Whether the mail message is a draft or not
@@ -6301,6 +6394,7 @@ paths:
                                       description: The Mail Message ID assigned by the mail user agent
                                     template_id:
                                       type: integer
+                                      nullable: true
                                       description: The ID of the mail template
                                     timestamp:
                                       type: string
@@ -6456,9 +6550,11 @@ paths:
                                 description: The ID of the user
                               person_id:
                                 type: integer
+                                nullable: true
                                 description: The ID of the person associated with the deal
                               org_id:
                                 type: integer
+                                nullable: true
                                 description: The ID of the organization associated with the deal
                           - title: baseDeal
                             type: object
@@ -6480,9 +6576,11 @@ paths:
                                 description: The creation date and time of the deal
                               update_time:
                                 type: string
+                                nullable: true
                                 description: The last updated date and time of the deal
                               stage_change_time:
                                 type: string
+                                nullable: true
                                 description: The last updated date and time of the deal stage
                               active:
                                 type: boolean
@@ -6502,9 +6600,11 @@ paths:
                                 description: The success probability percentage of the deal
                               next_activity_date:
                                 type: string
+                                nullable: true
                                 description: The date of the next activity associated with the deal
                               next_activity_time:
                                 type: string
+                                nullable: true
                                 description: The time of the next activity associated with the deal
                               next_activity_id:
                                 type: integer
@@ -6534,12 +6634,15 @@ paths:
                                 description: The ID of the pipeline associated with the deal
                               won_time:
                                 type: string
+                                nullable: true
                                 description: The date and time of changing the deal status as won
                               first_won_time:
                                 type: string
+                                nullable: true
                                 description: The date and time of the first time changing the deal status as won
                               lost_time:
                                 type: string
+                                nullable: true
                                 description: The date and time of changing the deal status as lost
                               products_count:
                                 type: integer
@@ -6571,36 +6674,46 @@ paths:
                               expected_close_date:
                                 type: string
                                 format: date
+                                nullable: true
                                 description: The expected close date of the deal
                               last_incoming_mail_time:
                                 type: string
+                                nullable: true
                                 description: The date and time of the last incoming email associated with the deal
                               last_outgoing_mail_time:
                                 type: string
+                                nullable: true
                                 description: The date and time of the last outgoing email associated with the deal
                               label:
                                 type: string
+                                nullable: true
                                 description: The label or multiple labels assigned to the deal
                               stage_order_nr:
                                 type: integer
                                 description: The order number of the deal stage associated with the deal
                               person_name:
                                 type: string
+                                nullable: true
                                 description: The name of the person associated with the deal
                               org_name:
                                 type: string
+                                nullable: true
                                 description: The name of the organization associated with the deal
                               next_activity_subject:
                                 type: string
+                                nullable: true
                                 description: The subject of the next activity associated with the deal
                               next_activity_type:
                                 type: string
+                                nullable: true
                                 description: The type of the next activity associated with the deal
                               next_activity_duration:
                                 type: string
+                                nullable: true
                                 description: The duration of the next activity associated with the deal
                               next_activity_note:
                                 type: string
+                                nullable: true
                                 description: The note of the next activity associated with the deal
                               formatted_value:
                                 type: string
@@ -6778,7 +6891,7 @@ paths:
   '/deals/{id}/participants':
     get:
       summary: List participants of a deal
-      description: 'Lists the participants associated with a deal.<br>If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also return the `data.marketing_status` field.'
+      description: 'Lists the participants associated with a deal.<br>If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also return the `marketing_status` field.'
       x-token-cost: 10
       operationId: getDealParticipants
       tags:
@@ -7245,6 +7358,7 @@ paths:
                                               - projects
                                               - account_settings
                                               - partnership
+                                              - nova
                                             description: The granular app access level
                                           admin:
                                             type: boolean
@@ -8025,6 +8139,7 @@ paths:
                                             - projects
                                             - account_settings
                                             - partnership
+                                            - nova
                                           description: The granular app access level
                                         admin:
                                           type: boolean
@@ -8887,7 +9002,12 @@ paths:
         - in: query
           name: ids
           schema:
-            type: string
+            type: array
+            uniqueItems: true
+            items:
+              type: integer
+          style: form
+          explode: false
           required: true
           description: The comma-separated field IDs to delete
       responses:
@@ -10670,7 +10790,12 @@ paths:
           name: ids
           required: true
           schema:
-            type: string
+            type: array
+            uniqueItems: true
+            items:
+              type: integer
+          style: form
+          explode: false
           description: The comma-separated filter IDs to delete
       responses:
         '200':
@@ -12342,6 +12467,13 @@ paths:
             format: date
           description: |
             The end date of the period for which to find the goal's progress. Format: YYYY-MM-DD. This date must be the same or before the goal duration end date.
+        - in: query
+          name: timezone
+          required: false
+          schema:
+            type: string
+          description: |
+            The IANA timezone to use when evaluating period boundaries (e.g. `America/Sao_Paulo`). The start and end of the period are interpreted in this timezone. If omitted, defaults to the timezone of the user making the request.
       responses:
         '200':
           description: Successful response containing payload in the `data.goal` object
@@ -12526,19 +12658,9 @@ paths:
             example: '2025-01-01T10:20:00Z'
         - in: query
           name: sort
-          description: 'The field names and sorting mode separated by a comma (`field_name_1 ASC`, `field_name_2 DESC`). Only first-level field keys are supported (no nested keys).'
+          description: 'The field names and sorting mode separated by a comma (`field_name_1 ASC`, `field_name_2 DESC`). Only first-level field keys are supported (no nested keys). Supported fields: id, title, owner_id, creator_id, label_ids, value, source_name, was_seen, expected_close_date, next_activity_id, add_time, update_time, visible_to, and custom fields.'
           schema:
             type: string
-            enum:
-              - id
-              - title
-              - owner_id
-              - creator_id
-              - was_seen
-              - expected_close_date
-              - next_activity_id
-              - add_time
-              - update_time
       responses:
         '200':
           description: Successful response containing payload in the `data` field
@@ -12609,6 +12731,10 @@ paths:
                         is_archived:
                           type: boolean
                           description: A flag indicating whether the lead is archived or not
+                        archive_reason:
+                          type: string
+                          nullable: true
+                          description: The reason for archiving the lead. Automatically cleared when the lead is unarchived.
                         was_seen:
                           type: boolean
                           description: A flag indicating whether the lead was seen by someone in the Pipedrive UI
@@ -12685,6 +12811,7 @@ paths:
                     channel: 52
                     channel_id: Jun23 Billboards
                     is_archived: false
+                    archive_reason: null
                     was_seen: false
                     value:
                       amount: 999
@@ -12842,6 +12969,10 @@ paths:
                       is_archived:
                         type: boolean
                         description: A flag indicating whether the lead is archived or not
+                      archive_reason:
+                        type: string
+                        nullable: true
+                        description: The reason for archiving the lead. Automatically cleared when the lead is unarchived.
                       was_seen:
                         type: boolean
                         description: A flag indicating whether the lead was seen by someone in the Pipedrive UI
@@ -12905,6 +13036,7 @@ paths:
                   channel: 52
                   channel_id: Jun23 Billboards
                   is_archived: false
+                  archive_reason: null
                   was_seen: false
                   value:
                     amount: 999
@@ -13051,6 +13183,10 @@ paths:
                         is_archived:
                           type: boolean
                           description: A flag indicating whether the lead is archived or not
+                        archive_reason:
+                          type: string
+                          nullable: true
+                          description: The reason for archiving the lead. Automatically cleared when the lead is unarchived.
                         was_seen:
                           type: boolean
                           description: A flag indicating whether the lead was seen by someone in the Pipedrive UI
@@ -13127,6 +13263,7 @@ paths:
                     channel: 52
                     channel_id: Jun23 Billboards
                     is_archived: true
+                    archive_reason: Not a good fit
                     was_seen: false
                     value:
                       amount: 999
@@ -13226,6 +13363,10 @@ paths:
                       is_archived:
                         type: boolean
                         description: A flag indicating whether the lead is archived or not
+                      archive_reason:
+                        type: string
+                        nullable: true
+                        description: The reason for archiving the lead. Automatically cleared when the lead is unarchived.
                       was_seen:
                         type: boolean
                         description: A flag indicating whether the lead was seen by someone in the Pipedrive UI
@@ -13289,6 +13430,7 @@ paths:
                   channel: 52
                   channel_id: Jun23 Billboards
                   is_archived: false
+                  archive_reason: null
                   was_seen: false
                   value:
                     amount: 999
@@ -13381,6 +13523,11 @@ paths:
                 is_archived:
                   type: boolean
                   description: A flag indicating whether the lead is archived or not
+                archive_reason:
+                  type: string
+                  nullable: true
+                  description: |
+                    The reason for archiving the lead. Can only be provided when `is_archived` is being set to `true` in the same request, or when updating a lead that's already archived — providing it otherwise will return a 400 error. Automatically cleared when the lead is unarchived. If archiving with a reason is required for your company, archiving a lead without providing one will also return a 400 error.
                 value:
                   type: object
                   nullable: true
@@ -13487,6 +13634,10 @@ paths:
                       is_archived:
                         type: boolean
                         description: A flag indicating whether the lead is archived or not
+                      archive_reason:
+                        type: string
+                        nullable: true
+                        description: The reason for archiving the lead. Automatically cleared when the lead is unarchived.
                       was_seen:
                         type: boolean
                         description: A flag indicating whether the lead was seen by someone in the Pipedrive UI
@@ -13550,6 +13701,7 @@ paths:
                   channel: 52
                   channel_id: Jun23 Billboards
                   is_archived: false
+                  archive_reason: null
                   was_seen: false
                   value:
                     amount: 999
@@ -13733,11 +13885,16 @@ paths:
         - in: query
           name: fields
           schema:
-            type: string
-            enum:
-              - custom_fields
-              - notes
-              - title
+            type: array
+            uniqueItems: true
+            items:
+              type: string
+              enum:
+                - custom_fields
+                - notes
+                - title
+          style: form
+          explode: false
           description: A comma-separated string array. The fields to perform the search from. Defaults to all of them.
         - in: query
           name: exact_match
@@ -13757,9 +13914,14 @@ paths:
         - in: query
           name: include_fields
           schema:
-            type: string
-            enum:
-              - lead.was_seen
+            type: array
+            uniqueItems: true
+            items:
+              type: string
+              enum:
+                - lead.was_seen
+          style: form
+          explode: false
           description: Supports including optional fields in the results which are not provided by default
         - in: query
           name: start
@@ -14597,7 +14759,6 @@ paths:
       description: Returns data about teams within the company.
       x-token-cost: 20
       operationId: getTeams
-      deprecated: true
       tags:
         - LegacyTeams
       security:
@@ -14735,7 +14896,6 @@ paths:
       description: Adds a new team to the company and returns the created object.
       x-token-cost: 10
       operationId: addTeam
-      deprecated: true
       tags:
         - LegacyTeams
       security:
@@ -14882,7 +15042,6 @@ paths:
       description: Returns data about a specific team.
       x-token-cost: 2
       operationId: getTeam
-      deprecated: true
       tags:
         - LegacyTeams
       security:
@@ -15018,7 +15177,6 @@ paths:
       description: Updates an existing team and returns the updated object.
       x-token-cost: 10
       operationId: updateTeam
-      deprecated: true
       tags:
         - LegacyTeams
       security:
@@ -15206,7 +15364,6 @@ paths:
       description: Returns a list of all user IDs within a team.
       x-token-cost: 20
       operationId: getTeamUsers
-      deprecated: true
       tags:
         - LegacyTeams
       security:
@@ -15270,7 +15427,6 @@ paths:
       description: Adds users to an existing team.
       x-token-cost: 10
       operationId: addTeamUser
-      deprecated: true
       tags:
         - LegacyTeams
       security:
@@ -15368,7 +15524,6 @@ paths:
       description: Deletes users from an existing team.
       x-token-cost: 10
       operationId: deleteTeamUser
-      deprecated: true
       tags:
         - LegacyTeams
       security:
@@ -15467,7 +15622,6 @@ paths:
       description: Returns data about all teams which have the specified user as a member.
       x-token-cost: 20
       operationId: getUserTeams
-      deprecated: true
       tags:
         - LegacyTeams
       security:
@@ -15686,9 +15840,11 @@ paths:
                                 linked_person_id:
                                   description: ID of the linked person to the mail message
                                   type: integer
+                                  nullable: true
                                 linked_person_name:
                                   description: Name of the linked person to the mail message
                                   type: string
+                                  nullable: true
                                 mail_message_party_id:
                                   description: ID of the mail message participant
                                   type: integer
@@ -15710,9 +15866,11 @@ paths:
                                 linked_person_id:
                                   description: ID of the linked person to the mail message
                                   type: integer
+                                  nullable: true
                                 linked_person_name:
                                   description: Name of the linked person to the mail message
                                   type: string
+                                  nullable: true
                                 mail_message_party_id:
                                   description: ID of the mail message participant
                                   type: integer
@@ -15734,9 +15892,11 @@ paths:
                                 linked_person_id:
                                   description: ID of the linked person to the mail message
                                   type: integer
+                                  nullable: true
                                 linked_person_name:
                                   description: Name of the linked person to the mail message
                                   type: string
+                                  nullable: true
                                 mail_message_party_id:
                                   description: ID of the mail message participant
                                   type: integer
@@ -15758,9 +15918,11 @@ paths:
                                 linked_person_id:
                                   description: ID of the linked person to the mail message
                                   type: integer
+                                  nullable: true
                                 linked_person_name:
                                   description: Name of the linked person to the mail message
                                   type: string
+                                  nullable: true
                                 mail_message_party_id:
                                   description: ID of the mail message participant
                                   type: integer
@@ -15812,6 +15974,7 @@ paths:
                                   - 1
                           draft:
                             type: string
+                            nullable: true
                             description: 'If the mail message has a draft status then the value is the mail message object as JSON formatted string, otherwise `null`.'
                           draft_flag:
                             description: Whether the mail message is a draft or not
@@ -16155,10 +16318,12 @@ paths:
                                             description: Message time
                                           linked_person_id:
                                             type: integer
+                                            nullable: true
                                             description: ID of the linked person
                                           linked_person_name:
                                             type: string
-                                            description: Email of the linked person
+                                            nullable: true
+                                            description: Name of the linked person
                                           mail_message_party_id:
                                             type: integer
                                             description: ID of the mail message party
@@ -16190,10 +16355,12 @@ paths:
                                             description: Message time
                                           linked_person_id:
                                             type: integer
+                                            nullable: true
                                             description: ID of the linked person
                                           linked_person_name:
                                             type: string
-                                            description: Email of the linked person
+                                            nullable: true
+                                            description: Name of the linked person
                                           mail_message_party_id:
                                             type: integer
                                             description: ID of the mail message party
@@ -16203,7 +16370,8 @@ paths:
                                             description: Linked Organization ID
                                 drafts_parties:
                                   type: array
-                                  description: Parties of the drafted mail thread
+                                  nullable: true
+                                  description: Parties of the drafted mail thread. `null` if the mail thread has no drafts.
                                   items:
                                     type: object
                                 folders:
@@ -16220,6 +16388,7 @@ paths:
                                   description: A snippet from a draft
                                 snippet_sent:
                                   type: string
+                                  nullable: true
                                   description: A snippet from a message sent
                                 message_count:
                                   type: integer
@@ -16245,14 +16414,12 @@ paths:
                                         - 0
                                         - 1
                                 archived_flag:
-                                  allOf:
-                                    - title: numberBooleanDefault0
-                                      type: number
-                                      default: 0
-                                      enum:
-                                        - 0
-                                        - 1
-                                  description: Whether the mail thread is archived
+                                  type: integer
+                                  nullable: true
+                                  enum:
+                                    - 0
+                                    - 1
+                                  description: Whether the mail thread is archived. `null` if the mail thread has not been explicitly archived or unarchived in Pipedrive.
                                 shared_flag:
                                   description: Whether the mail thread is shared
                                   allOf:
@@ -16296,6 +16463,7 @@ paths:
                                 last_message_received_timestamp:
                                   type: string
                                   format: date-time
+                                  nullable: true
                                   description: The last time when the mail thread has had a message received
                                 add_time:
                                   type: string
@@ -16596,10 +16764,12 @@ paths:
                                               description: Message time
                                             linked_person_id:
                                               type: integer
+                                              nullable: true
                                               description: ID of the linked person
                                             linked_person_name:
                                               type: string
-                                              description: Email of the linked person
+                                              nullable: true
+                                              description: Name of the linked person
                                             mail_message_party_id:
                                               type: integer
                                               description: ID of the mail message party
@@ -16631,10 +16801,12 @@ paths:
                                               description: Message time
                                             linked_person_id:
                                               type: integer
+                                              nullable: true
                                               description: ID of the linked person
                                             linked_person_name:
                                               type: string
-                                              description: Email of the linked person
+                                              nullable: true
+                                              description: Name of the linked person
                                             mail_message_party_id:
                                               type: integer
                                               description: ID of the mail message party
@@ -16644,7 +16816,8 @@ paths:
                                               description: Linked Organization ID
                                   drafts_parties:
                                     type: array
-                                    description: Parties of the drafted mail thread
+                                    nullable: true
+                                    description: Parties of the drafted mail thread. `null` if the mail thread has no drafts.
                                     items:
                                       type: object
                                   folders:
@@ -16661,6 +16834,7 @@ paths:
                                     description: A snippet from a draft
                                   snippet_sent:
                                     type: string
+                                    nullable: true
                                     description: A snippet from a message sent
                                   message_count:
                                     type: integer
@@ -16686,14 +16860,12 @@ paths:
                                           - 0
                                           - 1
                                   archived_flag:
-                                    allOf:
-                                      - title: numberBooleanDefault0
-                                        type: number
-                                        default: 0
-                                        enum:
-                                          - 0
-                                          - 1
-                                    description: Whether the mail thread is archived
+                                    type: integer
+                                    nullable: true
+                                    enum:
+                                      - 0
+                                      - 1
+                                    description: Whether the mail thread is archived. `null` if the mail thread has not been explicitly archived or unarchived in Pipedrive.
                                   shared_flag:
                                     description: Whether the mail thread is shared
                                     allOf:
@@ -16737,6 +16909,7 @@ paths:
                                   last_message_received_timestamp:
                                     type: string
                                     format: date-time
+                                    nullable: true
                                     description: The last time when the mail thread has had a message received
                                   add_time:
                                     type: string
@@ -16853,10 +17026,12 @@ paths:
               properties:
                 deal_id:
                   type: integer
+                  nullable: true
                   description: The ID of the deal this thread is associated with
                 lead_id:
                   type: string
                   format: uuid
+                  nullable: true
                   description: The ID of the lead this thread is associated with
                 shared_flag:
                   allOf:
@@ -17024,10 +17199,12 @@ paths:
                                           description: Message time
                                         linked_person_id:
                                           type: integer
+                                          nullable: true
                                           description: ID of the linked person
                                         linked_person_name:
                                           type: string
-                                          description: Email of the linked person
+                                          nullable: true
+                                          description: Name of the linked person
                                         mail_message_party_id:
                                           type: integer
                                           description: ID of the mail message party
@@ -17059,10 +17236,12 @@ paths:
                                           description: Message time
                                         linked_person_id:
                                           type: integer
+                                          nullable: true
                                           description: ID of the linked person
                                         linked_person_name:
                                           type: string
-                                          description: Email of the linked person
+                                          nullable: true
+                                          description: Name of the linked person
                                         mail_message_party_id:
                                           type: integer
                                           description: ID of the mail message party
@@ -17072,7 +17251,8 @@ paths:
                                           description: Linked Organization ID
                               drafts_parties:
                                 type: array
-                                description: Parties of the drafted mail thread
+                                nullable: true
+                                description: Parties of the drafted mail thread. `null` if the mail thread has no drafts.
                                 items:
                                   type: object
                               folders:
@@ -17089,6 +17269,7 @@ paths:
                                 description: A snippet from a draft
                               snippet_sent:
                                 type: string
+                                nullable: true
                                 description: A snippet from a message sent
                               message_count:
                                 type: integer
@@ -17114,14 +17295,12 @@ paths:
                                       - 0
                                       - 1
                               archived_flag:
-                                allOf:
-                                  - title: numberBooleanDefault0
-                                    type: number
-                                    default: 0
-                                    enum:
-                                      - 0
-                                      - 1
-                                description: Whether the mail thread is archived
+                                type: integer
+                                nullable: true
+                                enum:
+                                  - 0
+                                  - 1
+                                description: Whether the mail thread is archived. `null` if the mail thread has not been explicitly archived or unarchived in Pipedrive.
                               shared_flag:
                                 description: Whether the mail thread is shared
                                 allOf:
@@ -17165,6 +17344,7 @@ paths:
                               last_message_received_timestamp:
                                 type: string
                                 format: date-time
+                                nullable: true
                                 description: The last time when the mail thread has had a message received
                               add_time:
                                 type: string
@@ -17395,10 +17575,12 @@ paths:
                                         description: Message time
                                       linked_person_id:
                                         type: integer
+                                        nullable: true
                                         description: ID of the linked person
                                       linked_person_name:
                                         type: string
-                                        description: Email of the linked person
+                                        nullable: true
+                                        description: Name of the linked person
                                       mail_message_party_id:
                                         type: integer
                                         description: ID of the mail message party
@@ -17430,10 +17612,12 @@ paths:
                                         description: Message time
                                       linked_person_id:
                                         type: integer
+                                        nullable: true
                                         description: ID of the linked person
                                       linked_person_name:
                                         type: string
-                                        description: Email of the linked person
+                                        nullable: true
+                                        description: Name of the linked person
                                       mail_message_party_id:
                                         type: integer
                                         description: ID of the mail message party
@@ -17465,10 +17649,12 @@ paths:
                                         description: Message time
                                       linked_person_id:
                                         type: integer
+                                        nullable: true
                                         description: ID of the linked person
                                       linked_person_name:
                                         type: string
-                                        description: Email of the linked person
+                                        nullable: true
+                                        description: Name of the linked person
                                       mail_message_party_id:
                                         type: integer
                                         description: ID of the mail message party
@@ -17500,10 +17686,12 @@ paths:
                                         description: Message time
                                       linked_person_id:
                                         type: integer
+                                        nullable: true
                                         description: ID of the linked person
                                       linked_person_name:
                                         type: string
-                                        description: Email of the linked person
+                                        nullable: true
+                                        description: Name of the linked person
                                       mail_message_party_id:
                                         type: integer
                                         description: ID of the mail message party
@@ -17933,6 +18121,7 @@ paths:
                           description: The content of the note in HTML format. Subject to sanitization on the back-end.
                         deal:
                           type: object
+                          nullable: true
                           description: The deal this note is attached to
                           properties:
                             title:
@@ -17941,18 +18130,23 @@ paths:
                         lead_id:
                           type: string
                           format: uuid
+                          nullable: true
                           description: The ID of the lead the note is attached to
                         deal_id:
                           type: integer
+                          nullable: true
                           description: The ID of the deal the note is attached to
                         last_update_user_id:
                           type: integer
+                          nullable: true
                           description: The ID of the user who last updated the note
                         org_id:
                           type: integer
+                          nullable: true
                           description: The ID of the organization the note is attached to
                         organization:
                           type: object
+                          nullable: true
                           description: The organization the note is attached to
                           properties:
                             name:
@@ -17960,6 +18154,7 @@ paths:
                               description: The name of the organization the note is attached to
                         person:
                           type: object
+                          nullable: true
                           description: The person the note is attached to
                           properties:
                             name:
@@ -17967,12 +18162,15 @@ paths:
                               description: The name of the person the note is attached to
                         person_id:
                           type: integer
+                          nullable: true
                           description: The ID of the person the note is attached to
                         project_id:
                           type: integer
+                          nullable: true
                           description: The ID of the project the note is attached to
                         project:
                           type: object
+                          nullable: true
                           description: The project the note is attached to
                           properties:
                             title:
@@ -17980,9 +18178,11 @@ paths:
                               description: The title of the project the note is attached to
                         task_id:
                           type: integer
+                          nullable: true
                           description: The ID of the task the note is attached to
                         task:
                           type: object
+                          nullable: true
                           description: The task the note is attached to
                           properties:
                             title:
@@ -18015,6 +18215,7 @@ paths:
                               description: The email of the note creator
                             icon_url:
                               type: string
+                              nullable: true
                               description: The URL of the note creator avatar picture
                             is_you:
                               type: boolean
@@ -18214,6 +18415,7 @@ paths:
                         description: The content of the note in HTML format. Subject to sanitization on the back-end.
                       deal:
                         type: object
+                        nullable: true
                         description: The deal this note is attached to
                         properties:
                           title:
@@ -18222,18 +18424,23 @@ paths:
                       lead_id:
                         type: string
                         format: uuid
+                        nullable: true
                         description: The ID of the lead the note is attached to
                       deal_id:
                         type: integer
+                        nullable: true
                         description: The ID of the deal the note is attached to
                       last_update_user_id:
                         type: integer
+                        nullable: true
                         description: The ID of the user who last updated the note
                       org_id:
                         type: integer
+                        nullable: true
                         description: The ID of the organization the note is attached to
                       organization:
                         type: object
+                        nullable: true
                         description: The organization the note is attached to
                         properties:
                           name:
@@ -18241,6 +18448,7 @@ paths:
                             description: The name of the organization the note is attached to
                       person:
                         type: object
+                        nullable: true
                         description: The person the note is attached to
                         properties:
                           name:
@@ -18248,12 +18456,15 @@ paths:
                             description: The name of the person the note is attached to
                       person_id:
                         type: integer
+                        nullable: true
                         description: The ID of the person the note is attached to
                       project_id:
                         type: integer
+                        nullable: true
                         description: The ID of the project the note is attached to
                       project:
                         type: object
+                        nullable: true
                         description: The project the note is attached to
                         properties:
                           title:
@@ -18261,9 +18472,11 @@ paths:
                             description: The title of the project the note is attached to
                       task_id:
                         type: integer
+                        nullable: true
                         description: The ID of the task the note is attached to
                       task:
                         type: object
+                        nullable: true
                         description: The task the note is attached to
                         properties:
                           title:
@@ -18296,6 +18509,7 @@ paths:
                             description: The email of the note creator
                           icon_url:
                             type: string
+                            nullable: true
                             description: The URL of the note creator avatar picture
                           is_you:
                             type: boolean
@@ -18428,6 +18642,7 @@ paths:
                         description: The content of the note in HTML format. Subject to sanitization on the back-end.
                       deal:
                         type: object
+                        nullable: true
                         description: The deal this note is attached to
                         properties:
                           title:
@@ -18436,18 +18651,23 @@ paths:
                       lead_id:
                         type: string
                         format: uuid
+                        nullable: true
                         description: The ID of the lead the note is attached to
                       deal_id:
                         type: integer
+                        nullable: true
                         description: The ID of the deal the note is attached to
                       last_update_user_id:
                         type: integer
+                        nullable: true
                         description: The ID of the user who last updated the note
                       org_id:
                         type: integer
+                        nullable: true
                         description: The ID of the organization the note is attached to
                       organization:
                         type: object
+                        nullable: true
                         description: The organization the note is attached to
                         properties:
                           name:
@@ -18455,6 +18675,7 @@ paths:
                             description: The name of the organization the note is attached to
                       person:
                         type: object
+                        nullable: true
                         description: The person the note is attached to
                         properties:
                           name:
@@ -18462,12 +18683,15 @@ paths:
                             description: The name of the person the note is attached to
                       person_id:
                         type: integer
+                        nullable: true
                         description: The ID of the person the note is attached to
                       project_id:
                         type: integer
+                        nullable: true
                         description: The ID of the project the note is attached to
                       project:
                         type: object
+                        nullable: true
                         description: The project the note is attached to
                         properties:
                           title:
@@ -18475,9 +18699,11 @@ paths:
                             description: The title of the project the note is attached to
                       task_id:
                         type: integer
+                        nullable: true
                         description: The ID of the task the note is attached to
                       task:
                         type: object
+                        nullable: true
                         description: The task the note is attached to
                         properties:
                           title:
@@ -18510,6 +18736,7 @@ paths:
                             description: The email of the note creator
                           icon_url:
                             type: string
+                            nullable: true
                             description: The URL of the note creator avatar picture
                           is_you:
                             type: boolean
@@ -18691,6 +18918,7 @@ paths:
                         description: The content of the note in HTML format. Subject to sanitization on the back-end.
                       deal:
                         type: object
+                        nullable: true
                         description: The deal this note is attached to
                         properties:
                           title:
@@ -18699,18 +18927,23 @@ paths:
                       lead_id:
                         type: string
                         format: uuid
+                        nullable: true
                         description: The ID of the lead the note is attached to
                       deal_id:
                         type: integer
+                        nullable: true
                         description: The ID of the deal the note is attached to
                       last_update_user_id:
                         type: integer
+                        nullable: true
                         description: The ID of the user who last updated the note
                       org_id:
                         type: integer
+                        nullable: true
                         description: The ID of the organization the note is attached to
                       organization:
                         type: object
+                        nullable: true
                         description: The organization the note is attached to
                         properties:
                           name:
@@ -18718,6 +18951,7 @@ paths:
                             description: The name of the organization the note is attached to
                       person:
                         type: object
+                        nullable: true
                         description: The person the note is attached to
                         properties:
                           name:
@@ -18725,12 +18959,15 @@ paths:
                             description: The name of the person the note is attached to
                       person_id:
                         type: integer
+                        nullable: true
                         description: The ID of the person the note is attached to
                       project_id:
                         type: integer
+                        nullable: true
                         description: The ID of the project the note is attached to
                       project:
                         type: object
+                        nullable: true
                         description: The project the note is attached to
                         properties:
                           title:
@@ -18738,9 +18975,11 @@ paths:
                             description: The title of the project the note is attached to
                       task_id:
                         type: integer
+                        nullable: true
                         description: The ID of the task the note is attached to
                       task:
                         type: object
+                        nullable: true
                         description: The task the note is attached to
                         properties:
                           title:
@@ -18773,6 +19012,7 @@ paths:
                             description: The email of the note creator
                           icon_url:
                             type: string
+                            nullable: true
                             description: The URL of the note creator avatar picture
                           is_you:
                             type: boolean
@@ -19955,7 +20195,12 @@ paths:
           name: items
           description: 'A comma-separated string for filtering out item specific updates. (Possible values - activity, plannedActivity, note, file, change, deal, follower, participant, mailMessage, mailMessageWithAttachment, invoice, activityFile, document).'
           schema:
-            type: string
+            type: array
+            uniqueItems: true
+            items:
+              type: string
+          style: form
+          explode: false
       responses:
         '200':
           description: Get the organization updates
@@ -20117,6 +20362,7 @@ paths:
                       active_flag: true
                       update_time: '2020-08-08 12:37:56'
                       update_user_id: 5596
+                      outcome: 101
                       gcal_event_id: ''
                       google_calendar_id: ''
                       google_calendar_etag: ''
@@ -20517,9 +20763,11 @@ paths:
                                           linked_person_id:
                                             description: ID of the linked person to the mail message
                                             type: integer
+                                            nullable: true
                                           linked_person_name:
                                             description: Name of the linked person to the mail message
                                             type: string
+                                            nullable: true
                                           mail_message_party_id:
                                             description: ID of the mail message participant
                                             type: integer
@@ -20541,9 +20789,11 @@ paths:
                                           linked_person_id:
                                             description: ID of the linked person to the mail message
                                             type: integer
+                                            nullable: true
                                           linked_person_name:
                                             description: Name of the linked person to the mail message
                                             type: string
+                                            nullable: true
                                           mail_message_party_id:
                                             description: ID of the mail message participant
                                             type: integer
@@ -20565,9 +20815,11 @@ paths:
                                           linked_person_id:
                                             description: ID of the linked person to the mail message
                                             type: integer
+                                            nullable: true
                                           linked_person_name:
                                             description: Name of the linked person to the mail message
                                             type: string
+                                            nullable: true
                                           mail_message_party_id:
                                             description: ID of the mail message participant
                                             type: integer
@@ -20589,9 +20841,11 @@ paths:
                                           linked_person_id:
                                             description: ID of the linked person to the mail message
                                             type: integer
+                                            nullable: true
                                           linked_person_name:
                                             description: Name of the linked person to the mail message
                                             type: string
+                                            nullable: true
                                           mail_message_party_id:
                                             description: ID of the mail message participant
                                             type: integer
@@ -20643,6 +20897,7 @@ paths:
                                             - 1
                                     draft:
                                       type: string
+                                      nullable: true
                                       description: 'If the mail message has a draft status then the value is the mail message object as JSON formatted string, otherwise `null`.'
                                     draft_flag:
                                       description: Whether the mail message is a draft or not
@@ -20765,6 +21020,7 @@ paths:
                                       description: The Mail Message ID assigned by the mail user agent
                                     template_id:
                                       type: integer
+                                      nullable: true
                                       description: The ID of the mail template
                                     timestamp:
                                       type: string
@@ -21497,7 +21753,12 @@ paths:
         - in: query
           name: ids
           schema:
-            type: string
+            type: array
+            uniqueItems: true
+            items:
+              type: integer
+          style: form
+          explode: false
           required: true
           description: The comma-separated field IDs to delete
       responses:
@@ -22140,6 +22401,7 @@ paths:
                                       description: The creation date and time of the relationship
                                     update_time:
                                       type: string
+                                      nullable: true
                                       description: The last updated date and time of the relationship
                                     active_flag:
                                       type: string
@@ -22369,6 +22631,7 @@ paths:
                             description: The creation date and time of the relationship
                           update_time:
                             type: string
+                            nullable: true
                             description: The last updated date and time of the relationship
                           active_flag:
                             type: string
@@ -22599,6 +22862,7 @@ paths:
                                 description: The creation date and time of the relationship
                               update_time:
                                 type: string
+                                nullable: true
                                 description: The last updated date and time of the relationship
                               active_flag:
                                 type: string
@@ -22807,6 +23071,7 @@ paths:
                             description: The creation date and time of the relationship
                           update_time:
                             type: string
+                            nullable: true
                             description: The last updated date and time of the relationship
                           active_flag:
                             type: string
@@ -22905,6 +23170,8 @@ paths:
               - campaigns
               - global
               - account_settings
+              - partnership
+              - nova
       responses:
         '200':
           description: Get all permissions
@@ -22945,6 +23212,8 @@ paths:
                                 - campaigns
                                 - global
                                 - account_settings
+                                - partnership
+                                - nova
                             type:
                               type: string
                               description: The type of permission set
@@ -23038,6 +23307,8 @@ paths:
                           - campaigns
                           - global
                           - account_settings
+                          - partnership
+                          - nova
                       type:
                         type: string
                         description: The type of permission set
@@ -23171,7 +23442,7 @@ paths:
       parameters:
         - in: path
           name: id
-          description: The ID of the person
+          description: The unique ID of the person
           required: true
           schema:
             type: integer
@@ -23278,7 +23549,7 @@ paths:
       parameters:
         - in: path
           name: id
-          description: The ID of the person
+          description: The unique ID of the person
           required: true
           schema:
             type: integer
@@ -23464,7 +23735,7 @@ paths:
   '/persons/{id}/flow':
     get:
       summary: List updates about a person
-      description: 'Lists updates about a person.<br>If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint''s response will also include updates for the `marketing_status` field.'
+      description: 'Lists updates about a person.<br>If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint''s response will also include updates for the `marketing_status` field.<br>If the company has the Email tracking consent setting enabled, the response can also include updates to `track_open` and `track_click` fields.'
       x-token-cost: 40
       operationId: getPersonUpdates
       tags:
@@ -23476,7 +23747,7 @@ paths:
       parameters:
         - in: path
           name: id
-          description: The ID of the person
+          description: The unique ID of the person
           required: true
           schema:
             type: integer
@@ -23498,9 +23769,14 @@ paths:
             type: string
         - in: query
           name: items
-          description: 'A comma-separated string for filtering out item specific updates. (Possible values - call, activity, plannedActivity, change, note, deal, file, dealChange, personChange, organizationChange, follower, dealFollower, personFollower, organizationFollower, participant, comment, mailMessage, mailMessageWithAttachment, invoice, document, marketing_campaign_stat, marketing_status_change).'
+          description: 'A comma-separated string for filtering out item specific updates. (Possible values - call, activity, plannedActivity, change, note, deal, file, dealChange, personChange, organizationChange, follower, dealFollower, personFollower, organizationFollower, participant, comment, mailMessage, mailMessageWithAttachment, invoice, document, marketing_campaign_stat, marketing_status_change, email_tracking_preference_change).'
           schema:
-            type: string
+            type: array
+            uniqueItems: true
+            items:
+              type: string
+          style: form
+          explode: false
       responses:
         '200':
           description: Get the person updates
@@ -23745,6 +24021,7 @@ paths:
                       active_flag: true
                       update_time: '2020-08-08 12:37:56'
                       update_user_id: 5596
+                      outcome: 101
                       gcal_event_id: ''
                       google_calendar_id: ''
                       google_calendar_etag: ''
@@ -23842,7 +24119,7 @@ paths:
       parameters:
         - in: path
           name: id
-          description: The ID of the person
+          description: The unique ID of the person
           required: true
           schema:
             type: integer
@@ -23919,7 +24196,7 @@ paths:
       parameters:
         - in: path
           name: id
-          description: The ID of the person
+          description: The unique ID of the person
           required: true
           schema:
             type: integer
@@ -23988,7 +24265,7 @@ paths:
       parameters:
         - in: path
           name: id
-          description: The ID of the person
+          description: The unique ID of the person
           required: true
           schema:
             type: integer
@@ -24040,7 +24317,7 @@ paths:
       parameters:
         - in: path
           name: id
-          description: The ID of the person
+          description: The unique ID of the person
           required: true
           schema:
             type: integer
@@ -24120,9 +24397,11 @@ paths:
                                           linked_person_id:
                                             description: ID of the linked person to the mail message
                                             type: integer
+                                            nullable: true
                                           linked_person_name:
                                             description: Name of the linked person to the mail message
                                             type: string
+                                            nullable: true
                                           mail_message_party_id:
                                             description: ID of the mail message participant
                                             type: integer
@@ -24144,9 +24423,11 @@ paths:
                                           linked_person_id:
                                             description: ID of the linked person to the mail message
                                             type: integer
+                                            nullable: true
                                           linked_person_name:
                                             description: Name of the linked person to the mail message
                                             type: string
+                                            nullable: true
                                           mail_message_party_id:
                                             description: ID of the mail message participant
                                             type: integer
@@ -24168,9 +24449,11 @@ paths:
                                           linked_person_id:
                                             description: ID of the linked person to the mail message
                                             type: integer
+                                            nullable: true
                                           linked_person_name:
                                             description: Name of the linked person to the mail message
                                             type: string
+                                            nullable: true
                                           mail_message_party_id:
                                             description: ID of the mail message participant
                                             type: integer
@@ -24192,9 +24475,11 @@ paths:
                                           linked_person_id:
                                             description: ID of the linked person to the mail message
                                             type: integer
+                                            nullable: true
                                           linked_person_name:
                                             description: Name of the linked person to the mail message
                                             type: string
+                                            nullable: true
                                           mail_message_party_id:
                                             description: ID of the mail message participant
                                             type: integer
@@ -24246,6 +24531,7 @@ paths:
                                             - 1
                                     draft:
                                       type: string
+                                      nullable: true
                                       description: 'If the mail message has a draft status then the value is the mail message object as JSON formatted string, otherwise `null`.'
                                     draft_flag:
                                       description: Whether the mail message is a draft or not
@@ -24368,6 +24654,7 @@ paths:
                                       description: The Mail Message ID assigned by the mail user agent
                                     template_id:
                                       type: integer
+                                      nullable: true
                                       description: The ID of the mail template
                                     timestamp:
                                       type: string
@@ -24478,7 +24765,7 @@ paths:
       parameters:
         - in: path
           name: id
-          description: The ID of the person
+          description: The unique ID of the person
           required: true
           schema:
             type: integer
@@ -24835,7 +25122,7 @@ paths:
       parameters:
         - in: path
           name: id
-          description: The ID of the person
+          description: The unique ID of the person
           required: true
           schema:
             type: integer
@@ -24880,7 +25167,7 @@ paths:
       parameters:
         - in: path
           name: id
-          description: The ID of the person
+          description: The unique ID of the person
           required: true
           schema:
             type: integer
@@ -24924,7 +25211,7 @@ paths:
       parameters:
         - in: path
           name: id
-          description: The ID of the person
+          description: The unique ID of the person
           required: true
           schema:
             type: integer
@@ -25044,7 +25331,7 @@ paths:
       parameters:
         - in: path
           name: id
-          description: The ID of the person
+          description: The unique ID of the person
           required: true
           schema:
             type: integer
@@ -25101,9 +25388,11 @@ paths:
                                       description: The ID of the user
                                     person_id:
                                       type: integer
+                                      nullable: true
                                       description: The ID of the person associated with the deal
                                     org_id:
                                       type: integer
+                                      nullable: true
                                       description: The ID of the organization associated with the deal
                                     stage_id:
                                       type: integer
@@ -25125,9 +25414,11 @@ paths:
                                       description: The first creation date and time of the deal
                                     update_time:
                                       type: string
+                                      nullable: true
                                       description: The last updated date and time of the deal
                                     stage_change_time:
                                       type: string
+                                      nullable: true
                                       description: The last updated date and time of the deal stage
                                     active:
                                       type: boolean
@@ -25144,9 +25435,11 @@ paths:
                                       description: The success probability percentage of the deal
                                     next_activity_date:
                                       type: string
+                                      nullable: true
                                       description: The date of the next activity associated with the deal
                                     next_activity_time:
                                       type: string
+                                      nullable: true
                                       description: The time of the next activity associated with the deal
                                     next_activity_id:
                                       type: integer
@@ -25176,12 +25469,15 @@ paths:
                                       description: The ID of the pipeline associated with the deal
                                     won_time:
                                       type: string
+                                      nullable: true
                                       description: The date and time of changing the deal status as won
                                     first_won_time:
                                       type: string
+                                      nullable: true
                                       description: The date and time of the first time changing the deal status as won
                                     lost_time:
                                       type: string
+                                      nullable: true
                                       description: The date and time of changing the deal status as lost
                                     products_count:
                                       type: integer
@@ -25213,15 +25509,19 @@ paths:
                                     expected_close_date:
                                       type: string
                                       format: date
+                                      nullable: true
                                       description: The expected close date of the deal
                                     last_incoming_mail_time:
                                       type: string
+                                      nullable: true
                                       description: The date and time of the last incoming email associated with the deal
                                     last_outgoing_mail_time:
                                       type: string
+                                      nullable: true
                                       description: The date and time of the last outgoing email associated with the deal
                                     label:
                                       type: string
+                                      nullable: true
                                       description: The label or multiple labels assigned to the deal
                                 product:
                                   type: object
@@ -25378,7 +25678,7 @@ paths:
   /personFields:
     get:
       summary: Get all person fields
-      description: 'Returns data about all person fields.<br>If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also return the `data.marketing_status` field.'
+      description: 'Returns data about all person fields.<br>If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also return the `marketing_status` field.<br>If the company has the Email tracking consent setting enabled, then this endpoint will also return the `track_open` and `track_click` fields.'
       x-token-cost: 20
       operationId: getPersonFields
       parameters:
@@ -25913,7 +26213,12 @@ paths:
         - in: query
           name: ids
           schema:
-            type: string
+            type: array
+            uniqueItems: true
+            items:
+              type: integer
+          style: form
+          explode: false
           required: true
           description: The comma-separated field IDs to delete
       responses:
@@ -26635,9 +26940,11 @@ paths:
                               description: The ID of the user
                             person_id:
                               type: integer
+                              nullable: true
                               description: The ID of the person associated with the deal
                             org_id:
                               type: integer
+                              nullable: true
                               description: The ID of the organization associated with the deal
                         - title: baseDeal
                           type: object
@@ -26659,9 +26966,11 @@ paths:
                               description: The creation date and time of the deal
                             update_time:
                               type: string
+                              nullable: true
                               description: The last updated date and time of the deal
                             stage_change_time:
                               type: string
+                              nullable: true
                               description: The last updated date and time of the deal stage
                             active:
                               type: boolean
@@ -26681,9 +26990,11 @@ paths:
                               description: The success probability percentage of the deal
                             next_activity_date:
                               type: string
+                              nullable: true
                               description: The date of the next activity associated with the deal
                             next_activity_time:
                               type: string
+                              nullable: true
                               description: The time of the next activity associated with the deal
                             next_activity_id:
                               type: integer
@@ -26713,12 +27024,15 @@ paths:
                               description: The ID of the pipeline associated with the deal
                             won_time:
                               type: string
+                              nullable: true
                               description: The date and time of changing the deal status as won
                             first_won_time:
                               type: string
+                              nullable: true
                               description: The date and time of the first time changing the deal status as won
                             lost_time:
                               type: string
+                              nullable: true
                               description: The date and time of changing the deal status as lost
                             products_count:
                               type: integer
@@ -26750,36 +27064,46 @@ paths:
                             expected_close_date:
                               type: string
                               format: date
+                              nullable: true
                               description: The expected close date of the deal
                             last_incoming_mail_time:
                               type: string
+                              nullable: true
                               description: The date and time of the last incoming email associated with the deal
                             last_outgoing_mail_time:
                               type: string
+                              nullable: true
                               description: The date and time of the last outgoing email associated with the deal
                             label:
                               type: string
+                              nullable: true
                               description: The label or multiple labels assigned to the deal
                             stage_order_nr:
                               type: integer
                               description: The order number of the deal stage associated with the deal
                             person_name:
                               type: string
+                              nullable: true
                               description: The name of the person associated with the deal
                             org_name:
                               type: string
+                              nullable: true
                               description: The name of the organization associated with the deal
                             next_activity_subject:
                               type: string
+                              nullable: true
                               description: The subject of the next activity associated with the deal
                             next_activity_type:
                               type: string
+                              nullable: true
                               description: The type of the next activity associated with the deal
                             next_activity_duration:
                               type: string
+                              nullable: true
                               description: The duration of the next activity associated with the deal
                             next_activity_note:
                               type: string
+                              nullable: true
                               description: The note of the next activity associated with the deal
                             formatted_value:
                               type: string
@@ -27277,7 +27601,7 @@ paths:
                                       type: string
                                       description: The email of the deal creator
                                     has_pic:
-                                      type: boolean
+                                      type: integer
                                       description: If the creator has a picture or not
                                     pic_hash:
                                       type: string
@@ -27321,6 +27645,8 @@ paths:
                                           description: The ID of the user
                                 person_id:
                                   title: dealPersonDataWithId
+                                  type: object
+                                  nullable: true
                                   allOf:
                                     - type: object
                                       description: The person who is associated with the deal
@@ -27371,6 +27697,8 @@ paths:
                                           description: The ID of the person associated with the deal
                                 org_id:
                                   title: DealOrganizationDataWithId
+                                  type: object
+                                  nullable: true
                                   allOf:
                                     - type: object
                                       description: The organization which is associated with the deal
@@ -27418,9 +27746,11 @@ paths:
                                   description: The creation date and time of the deal
                                 update_time:
                                   type: string
+                                  nullable: true
                                   description: The last updated date and time of the deal
                                 stage_change_time:
                                   type: string
+                                  nullable: true
                                   description: The last updated date and time of the deal stage
                                 active:
                                   type: boolean
@@ -27440,9 +27770,11 @@ paths:
                                   description: The success probability percentage of the deal
                                 next_activity_date:
                                   type: string
+                                  nullable: true
                                   description: The date of the next activity associated with the deal
                                 next_activity_time:
                                   type: string
+                                  nullable: true
                                   description: The time of the next activity associated with the deal
                                 next_activity_id:
                                   type: integer
@@ -27472,12 +27804,15 @@ paths:
                                   description: The ID of the pipeline associated with the deal
                                 won_time:
                                   type: string
+                                  nullable: true
                                   description: The date and time of changing the deal status as won
                                 first_won_time:
                                   type: string
+                                  nullable: true
                                   description: The date and time of the first time changing the deal status as won
                                 lost_time:
                                   type: string
+                                  nullable: true
                                   description: The date and time of changing the deal status as lost
                                 products_count:
                                   type: integer
@@ -27509,36 +27844,46 @@ paths:
                                 expected_close_date:
                                   type: string
                                   format: date
+                                  nullable: true
                                   description: The expected close date of the deal
                                 last_incoming_mail_time:
                                   type: string
+                                  nullable: true
                                   description: The date and time of the last incoming email associated with the deal
                                 last_outgoing_mail_time:
                                   type: string
+                                  nullable: true
                                   description: The date and time of the last outgoing email associated with the deal
                                 label:
                                   type: string
+                                  nullable: true
                                   description: The label or multiple labels assigned to the deal
                                 stage_order_nr:
                                   type: integer
                                   description: The order number of the deal stage associated with the deal
                                 person_name:
                                   type: string
+                                  nullable: true
                                   description: The name of the person associated with the deal
                                 org_name:
                                   type: string
+                                  nullable: true
                                   description: The name of the organization associated with the deal
                                 next_activity_subject:
                                   type: string
+                                  nullable: true
                                   description: The subject of the next activity associated with the deal
                                 next_activity_type:
                                   type: string
+                                  nullable: true
                                   description: The type of the next activity associated with the deal
                                 next_activity_duration:
                                   type: string
+                                  nullable: true
                                   description: The duration of the next activity associated with the deal
                                 next_activity_note:
                                   type: string
+                                  nullable: true
                                   description: The note of the next activity associated with the deal
                                 formatted_value:
                                   type: string
@@ -27808,6 +28153,7 @@ paths:
                                 description: Whether deals in this stage can become rotten
                               rotten_days:
                                 type: integer
+                                nullable: true
                                 description: The number of days the deals not updated in this stage would become rotten. Applies only if the `rotten_flag` is set.
                               add_time:
                                 type: string
@@ -27851,7 +28197,7 @@ paths:
                       id: 8877
                       name: Creator
                       email: john.doe@pipedrive.com
-                      has_pic: false
+                      has_pic: 0
                       pic_hash: null
                       active_flag: true
                       value: 8877
@@ -28052,6 +28398,7 @@ paths:
                     properties:
                       data:
                         type: array
+                        nullable: true
                         items:
                           type: object
                           description: The file data
@@ -28406,7 +28753,12 @@ paths:
           name: ids
           required: true
           schema:
-            type: string
+            type: array
+            uniqueItems: true
+            items:
+              type: integer
+          style: form
+          explode: false
           description: The comma-separated field IDs to delete
       responses:
         '200':
@@ -30580,6 +30932,10 @@ paths:
                             public_description:
                               description: 'Additional details about the activity that is synced to your external calendar. Unlike the note added to the activity, the description is publicly visible to any guests added to the activity.'
                               type: string
+                            outcome:
+                              description: The ID of the Outcome for the activity. The available Outcome values depend on the activity type and can be retrieved using the Activity Fields API. Set to `null` to clear the Outcome.
+                              type: integer
+                              nullable: true
                         - type: object
                           properties:
                             id:
@@ -30695,6 +31051,7 @@ paths:
                     active_flag: true
                     update_time: '2020-08-08 12:37:56'
                     update_user_id: 5596
+                    outcome: 101
                     source_timezone: ''
                     location_subpremise: ''
                     location_street_number: '3'
@@ -31233,6 +31590,10 @@ paths:
                                     public_description:
                                       description: 'Additional details about the activity that is synced to your external calendar. Unlike the note added to the activity, the description is publicly visible to any guests added to the activity.'
                                       type: string
+                                    outcome:
+                                      description: The ID of the Outcome for the activity. The available Outcome values depend on the activity type and can be retrieved using the Activity Fields API. Set to `null` to clear the Outcome.
+                                      type: integer
+                                      nullable: true
                                 - type: object
                                   properties:
                                     id:
@@ -31505,9 +31866,11 @@ paths:
                                       description: The ID of the user
                                     person_id:
                                       type: integer
+                                      nullable: true
                                       description: The ID of the person associated with the deal
                                     org_id:
                                       type: integer
+                                      nullable: true
                                       description: The ID of the organization associated with the deal
                                 - title: baseDeal
                                   type: object
@@ -31529,9 +31892,11 @@ paths:
                                       description: The creation date and time of the deal
                                     update_time:
                                       type: string
+                                      nullable: true
                                       description: The last updated date and time of the deal
                                     stage_change_time:
                                       type: string
+                                      nullable: true
                                       description: The last updated date and time of the deal stage
                                     active:
                                       type: boolean
@@ -31551,9 +31916,11 @@ paths:
                                       description: The success probability percentage of the deal
                                     next_activity_date:
                                       type: string
+                                      nullable: true
                                       description: The date of the next activity associated with the deal
                                     next_activity_time:
                                       type: string
+                                      nullable: true
                                       description: The time of the next activity associated with the deal
                                     next_activity_id:
                                       type: integer
@@ -31583,12 +31950,15 @@ paths:
                                       description: The ID of the pipeline associated with the deal
                                     won_time:
                                       type: string
+                                      nullable: true
                                       description: The date and time of changing the deal status as won
                                     first_won_time:
                                       type: string
+                                      nullable: true
                                       description: The date and time of the first time changing the deal status as won
                                     lost_time:
                                       type: string
+                                      nullable: true
                                       description: The date and time of changing the deal status as lost
                                     products_count:
                                       type: integer
@@ -31620,36 +31990,46 @@ paths:
                                     expected_close_date:
                                       type: string
                                       format: date
+                                      nullable: true
                                       description: The expected close date of the deal
                                     last_incoming_mail_time:
                                       type: string
+                                      nullable: true
                                       description: The date and time of the last incoming email associated with the deal
                                     last_outgoing_mail_time:
                                       type: string
+                                      nullable: true
                                       description: The date and time of the last outgoing email associated with the deal
                                     label:
                                       type: string
+                                      nullable: true
                                       description: The label or multiple labels assigned to the deal
                                     stage_order_nr:
                                       type: integer
                                       description: The order number of the deal stage associated with the deal
                                     person_name:
                                       type: string
+                                      nullable: true
                                       description: The name of the person associated with the deal
                                     org_name:
                                       type: string
+                                      nullable: true
                                       description: The name of the organization associated with the deal
                                     next_activity_subject:
                                       type: string
+                                      nullable: true
                                       description: The subject of the next activity associated with the deal
                                     next_activity_type:
                                       type: string
+                                      nullable: true
                                       description: The type of the next activity associated with the deal
                                     next_activity_duration:
                                       type: string
+                                      nullable: true
                                       description: The duration of the next activity associated with the deal
                                     next_activity_note:
                                       type: string
+                                      nullable: true
                                       description: The note of the next activity associated with the deal
                                     formatted_value:
                                       type: string
@@ -31940,6 +32320,7 @@ paths:
                                   description: The content of the note in HTML format. Subject to sanitization on the back-end.
                                 deal:
                                   type: object
+                                  nullable: true
                                   description: The deal this note is attached to
                                   properties:
                                     title:
@@ -31948,18 +32329,23 @@ paths:
                                 lead_id:
                                   type: string
                                   format: uuid
+                                  nullable: true
                                   description: The ID of the lead the note is attached to
                                 deal_id:
                                   type: integer
+                                  nullable: true
                                   description: The ID of the deal the note is attached to
                                 last_update_user_id:
                                   type: integer
+                                  nullable: true
                                   description: The ID of the user who last updated the note
                                 org_id:
                                   type: integer
+                                  nullable: true
                                   description: The ID of the organization the note is attached to
                                 organization:
                                   type: object
+                                  nullable: true
                                   description: The organization the note is attached to
                                   properties:
                                     name:
@@ -31967,6 +32353,7 @@ paths:
                                       description: The name of the organization the note is attached to
                                 person:
                                   type: object
+                                  nullable: true
                                   description: The person the note is attached to
                                   properties:
                                     name:
@@ -31974,12 +32361,15 @@ paths:
                                       description: The name of the person the note is attached to
                                 person_id:
                                   type: integer
+                                  nullable: true
                                   description: The ID of the person the note is attached to
                                 project_id:
                                   type: integer
+                                  nullable: true
                                   description: The ID of the project the note is attached to
                                 project:
                                   type: object
+                                  nullable: true
                                   description: The project the note is attached to
                                   properties:
                                     title:
@@ -31987,9 +32377,11 @@ paths:
                                       description: The title of the project the note is attached to
                                 task_id:
                                   type: integer
+                                  nullable: true
                                   description: The ID of the task the note is attached to
                                 task:
                                   type: object
+                                  nullable: true
                                   description: The task the note is attached to
                                   properties:
                                     title:
@@ -32022,6 +32414,7 @@ paths:
                                       description: The email of the note creator
                                     icon_url:
                                       type: string
+                                      nullable: true
                                       description: The URL of the note creator avatar picture
                                     is_you:
                                       type: boolean
@@ -32392,6 +32785,7 @@ paths:
                                       description: The visibility group ID of who can see the organization
                                     label:
                                       type: integer
+                                      nullable: true
                                       description: 'The label assigned to the organization. When the `label` field is updated, the `label_ids` field value will be overwritten by the `label` field value.'
                                     label_ids:
                                       type: array
@@ -32440,36 +32834,47 @@ paths:
                                           properties:
                                             address:
                                               type: string
+                                              nullable: true
                                               description: The full address of the organization
                                             address_subpremise:
                                               type: string
+                                              nullable: true
                                               description: The sub-premise of the organization location
                                             address_street_number:
                                               type: string
+                                              nullable: true
                                               description: The street number of the organization location
                                             address_route:
                                               type: string
+                                              nullable: true
                                               description: The route of the organization location
                                             address_sublocality:
                                               type: string
+                                              nullable: true
                                               description: The sub-locality of the organization location
                                             address_locality:
                                               type: string
+                                              nullable: true
                                               description: The locality of the organization location
                                             address_admin_area_level_1:
                                               type: string
+                                              nullable: true
                                               description: The level 1 admin area of the organization location
                                             address_admin_area_level_2:
                                               type: string
+                                              nullable: true
                                               description: The level 2 admin area of the organization location
                                             address_country:
                                               type: string
+                                              nullable: true
                                               description: The country of the organization location
                                             address_postal_code:
                                               type: string
+                                              nullable: true
                                               description: The postal code of the organization location
                                             address_formatted_address:
                                               type: string
+                                              nullable: true
                                               description: The formatted organization location
                                     - type: object
                                       title: dealsCountAndActivityInfo
@@ -32577,12 +32982,15 @@ paths:
                                   description: The name of the product
                                 code:
                                   type: string
+                                  nullable: true
                                   description: The product code
                                 description:
                                   type: string
+                                  nullable: true
                                   description: The description of the product
                                 unit:
                                   type: string
+                                  nullable: true
                                   description: The unit in which this product is sold
                                 tax:
                                   type: number
@@ -32590,6 +32998,7 @@ paths:
                                   default: 0
                                 category:
                                   type: string
+                                  nullable: true
                                   description: The category of the product
                                 active_flag:
                                   type: boolean
@@ -32656,6 +33065,7 @@ paths:
                                   description: Whether deals in this stage can become rotten
                                 rotten_days:
                                   type: integer
+                                  nullable: true
                                   description: The number of days the deals not updated in this stage would become rotten. Applies only if the `rotten_flag` is set.
                                 add_time:
                                   type: string
@@ -32728,6 +33138,7 @@ paths:
                                           - projects
                                           - account_settings
                                           - partnership
+                                          - nova
                                         description: The granular app access level
                                       admin:
                                         type: boolean
@@ -32816,6 +33227,7 @@ paths:
                       active_flag: true
                       update_time: '2020-08-08 12:37:56'
                       update_user_id: 5596
+                      outcome: 101
                       gcal_event_id: ''
                       google_calendar_id: ''
                       google_calendar_etag: ''
@@ -33932,9 +34344,11 @@ paths:
                               description: The ID of the user
                             person_id:
                               type: integer
+                              nullable: true
                               description: The ID of the person associated with the deal
                             org_id:
                               type: integer
+                              nullable: true
                               description: The ID of the organization associated with the deal
                         - title: baseDeal
                           type: object
@@ -33956,9 +34370,11 @@ paths:
                               description: The creation date and time of the deal
                             update_time:
                               type: string
+                              nullable: true
                               description: The last updated date and time of the deal
                             stage_change_time:
                               type: string
+                              nullable: true
                               description: The last updated date and time of the deal stage
                             active:
                               type: boolean
@@ -33978,9 +34394,11 @@ paths:
                               description: The success probability percentage of the deal
                             next_activity_date:
                               type: string
+                              nullable: true
                               description: The date of the next activity associated with the deal
                             next_activity_time:
                               type: string
+                              nullable: true
                               description: The time of the next activity associated with the deal
                             next_activity_id:
                               type: integer
@@ -34010,12 +34428,15 @@ paths:
                               description: The ID of the pipeline associated with the deal
                             won_time:
                               type: string
+                              nullable: true
                               description: The date and time of changing the deal status as won
                             first_won_time:
                               type: string
+                              nullable: true
                               description: The date and time of the first time changing the deal status as won
                             lost_time:
                               type: string
+                              nullable: true
                               description: The date and time of changing the deal status as lost
                             products_count:
                               type: integer
@@ -34047,36 +34468,46 @@ paths:
                             expected_close_date:
                               type: string
                               format: date
+                              nullable: true
                               description: The expected close date of the deal
                             last_incoming_mail_time:
                               type: string
+                              nullable: true
                               description: The date and time of the last incoming email associated with the deal
                             last_outgoing_mail_time:
                               type: string
+                              nullable: true
                               description: The date and time of the last outgoing email associated with the deal
                             label:
                               type: string
+                              nullable: true
                               description: The label or multiple labels assigned to the deal
                             stage_order_nr:
                               type: integer
                               description: The order number of the deal stage associated with the deal
                             person_name:
                               type: string
+                              nullable: true
                               description: The name of the person associated with the deal
                             org_name:
                               type: string
+                              nullable: true
                               description: The name of the organization associated with the deal
                             next_activity_subject:
                               type: string
+                              nullable: true
                               description: The subject of the next activity associated with the deal
                             next_activity_type:
                               type: string
+                              nullable: true
                               description: The type of the next activity associated with the deal
                             next_activity_duration:
                               type: string
+                              nullable: true
                               description: The duration of the next activity associated with the deal
                             next_activity_note:
                               type: string
+                              nullable: true
                               description: The note of the next activity associated with the deal
                             formatted_value:
                               type: string
@@ -34990,6 +35421,7 @@ paths:
                                       - projects
                                       - account_settings
                                       - partnership
+                                      - nova
                                     description: The granular app access level
                                   admin:
                                     type: boolean
@@ -35115,6 +35547,7 @@ paths:
                           - projects
                           - account_settings
                           - partnership
+                          - nova
                         description: The granular app access level
                       admin:
                         type: boolean
@@ -35206,6 +35639,7 @@ paths:
                                     - projects
                                     - account_settings
                                     - partnership
+                                    - nova
                                   description: The granular app access level
                                 admin:
                                   type: boolean
@@ -35388,6 +35822,7 @@ paths:
                                       - projects
                                       - account_settings
                                       - partnership
+                                      - nova
                                     description: The granular app access level
                                   admin:
                                     type: boolean
@@ -35561,6 +35996,7 @@ paths:
                                         - projects
                                         - account_settings
                                         - partnership
+                                        - nova
                                       description: The granular app access level
                                     admin:
                                       type: boolean
@@ -35771,6 +36207,7 @@ paths:
                                     - projects
                                     - account_settings
                                     - partnership
+                                    - nova
                                   description: The granular app access level
                                 admin:
                                   type: boolean
@@ -35950,6 +36387,7 @@ paths:
                                     - projects
                                     - account_settings
                                     - partnership
+                                    - nova
                                   description: The granular app access level
                                 admin:
                                   type: boolean
