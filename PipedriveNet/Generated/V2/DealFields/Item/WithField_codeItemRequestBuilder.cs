@@ -27,7 +27,7 @@ namespace PipedriveNet.Generated.V2.DealFields.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithField_codeItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/dealFields/{field_code}{?include_fields*}", pathParameters)
+        public WithField_codeItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/dealFields/{field_code}{?include_fields}", pathParameters)
         {
         }
         /// <summary>
@@ -35,7 +35,7 @@ namespace PipedriveNet.Generated.V2.DealFields.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithField_codeItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/dealFields/{field_code}{?include_fields*}", rawUrl)
+        public WithField_codeItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/dealFields/{field_code}{?include_fields}", rawUrl)
         {
         }
         /// <summary>
@@ -241,15 +241,22 @@ namespace PipedriveNet.Generated.V2.DealFields.Item
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("include_fields")]
-            public string? IncludeFields { get; set; }
+            public string[]? IncludeFields { get; set; }
 #nullable restore
 #else
             [QueryParameter("include_fields")]
-            public string IncludeFields { get; set; }
+            public string[] IncludeFields { get; set; }
 #endif
             /// <summary>Optional comma separated string array of additional data namespaces to include in response</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
             [QueryParameter("include_fields")]
-            public global::PipedriveNet.Generated.V2.DealFields.Item.GetInclude_fieldsQueryParameterType? IncludeFieldsAsGetIncludeFieldsQueryParameterType { get; set; }
+            public global::PipedriveNet.Generated.V2.DealFields.Item.GetInclude_fieldsQueryParameterType[]? IncludeFieldsAsGetIncludeFieldsQueryParameterType { get; set; }
+#nullable restore
+#else
+            [QueryParameter("include_fields")]
+            public global::PipedriveNet.Generated.V2.DealFields.Item.GetInclude_fieldsQueryParameterType[] IncludeFieldsAsGetIncludeFieldsQueryParameterType { get; set; }
+#endif
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.
