@@ -341,6 +341,7 @@ namespace PipedriveNet.Generated.V1.Recents
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("active_flag", ActiveFlag);
             writer.WriteIntValue("activities_count", ActivitiesCount);
+            writer.WriteStringValue("add_time", AddTime);
             writer.WriteStringValue("address", Address);
             writer.WriteStringValue("address_admin_area_level_1", AddressAdminAreaLevel1);
             writer.WriteStringValue("address_admin_area_level_2", AddressAdminAreaLevel2);
@@ -352,7 +353,6 @@ namespace PipedriveNet.Generated.V1.Recents
             writer.WriteStringValue("address_street_number", AddressStreetNumber);
             writer.WriteStringValue("address_sublocality", AddressSublocality);
             writer.WriteStringValue("address_subpremise", AddressSubpremise);
-            writer.WriteStringValue("add_time", AddTime);
             writer.WriteStringValue("cc_email", CcEmail);
             writer.WriteIntValue("closed_deals_count", ClosedDealsCount);
             writer.WriteIntValue("company_id", CompanyId);
