@@ -15,6 +15,14 @@ namespace PipedriveNet.Generated.V1.Leads.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The reason for archiving the lead. Can only be provided when `is_archived` is being set to `true` in the same request, or when updating a lead that&apos;s already archived — providing it otherwise will return a 400 error. Automatically cleared when the lead is unarchived. If archiving with a reason is required for your company, archiving a lead without providing one will also return a 400 error.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ArchiveReason { get; set; }
+#nullable restore
+#else
+        public string ArchiveReason { get; set; }
+#endif
         /// <summary>The ID of Marketing channel this lead was created from. Provided value must be one of the channels configured for your company which you can fetch with &lt;a href=&quot;https://developers.pipedrive.com/docs/api/v1/DealFields#getDealField&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;GET /v1/dealFields&lt;/a&gt;.</summary>
         public int? Channel { get; set; }
         /// <summary>The optional ID to further distinguish the Marketing channel.</summary>
@@ -94,6 +102,7 @@ namespace PipedriveNet.Generated.V1.Leads.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "archive_reason", n => { ArchiveReason = n.GetStringValue(); } },
                 { "channel", n => { Channel = n.GetIntValue(); } },
                 { "channel_id", n => { ChannelId = n.GetStringValue(); } },
                 { "expected_close_date", n => { ExpectedCloseDate = n.GetDateValue(); } },
@@ -115,6 +124,7 @@ namespace PipedriveNet.Generated.V1.Leads.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("archive_reason", ArchiveReason);
             writer.WriteIntValue("channel", Channel);
             writer.WriteStringValue("channel_id", ChannelId);
             writer.WriteDateValue("expected_close_date", ExpectedCloseDate);
