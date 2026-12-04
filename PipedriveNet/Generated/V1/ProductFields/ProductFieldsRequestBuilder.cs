@@ -252,11 +252,11 @@ namespace PipedriveNet.Generated.V1.ProductFields
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("ids")]
-            public string? Ids { get; set; }
+            public int?[]? Ids { get; set; }
 #nullable restore
 #else
             [QueryParameter("ids")]
-            public string Ids { get; set; }
+            public int?[] Ids { get; set; }
 #endif
         }
         /// <summary>
