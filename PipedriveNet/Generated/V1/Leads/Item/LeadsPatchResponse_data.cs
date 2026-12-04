@@ -17,6 +17,14 @@ namespace PipedriveNet.Generated.V1.Leads.Item
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The date and time of when the lead was created. In ISO 8601 format: YYYY-MM-DDTHH:MM:SSZ.</summary>
         public DateTimeOffset? AddTime { get; set; }
+        /// <summary>The reason for archiving the lead. Automatically cleared when the lead is unarchived.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ArchiveReason { get; set; }
+#nullable restore
+#else
+        public string ArchiveReason { get; set; }
+#endif
         /// <summary>The BCC email of the lead</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -139,6 +147,7 @@ namespace PipedriveNet.Generated.V1.Leads.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "add_time", n => { AddTime = n.GetDateTimeOffsetValue(); } },
+                { "archive_reason", n => { ArchiveReason = n.GetStringValue(); } },
                 { "cc_email", n => { CcEmail = n.GetStringValue(); } },
                 { "channel", n => { Channel = n.GetIntValue(); } },
                 { "channel_id", n => { ChannelId = n.GetStringValue(); } },
@@ -170,6 +179,7 @@ namespace PipedriveNet.Generated.V1.Leads.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDateTimeOffsetValue("add_time", AddTime);
+            writer.WriteStringValue("archive_reason", ArchiveReason);
             writer.WriteStringValue("cc_email", CcEmail);
             writer.WriteIntValue("channel", Channel);
             writer.WriteStringValue("channel_id", ChannelId);
