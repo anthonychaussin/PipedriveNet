@@ -97,8 +97,8 @@ namespace PipedriveNet.Generated.V1.Recents
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("active_flag", ActiveFlag);
-            writer.WriteIntValue("added_by_user_id", AddedByUserId);
             writer.WriteStringValue("add_time", AddTime);
+            writer.WriteIntValue("added_by_user_id", AddedByUserId);
             writer.WriteIntValue("item_id", ItemId);
             writer.WriteStringValue("item_type", ItemType);
             writer.WriteObjectValue<global::PipedriveNet.Generated.V1.Recents.RecentsGetResponse_dataMember8_data_picture_id_pictures>("pictures", Pictures);
