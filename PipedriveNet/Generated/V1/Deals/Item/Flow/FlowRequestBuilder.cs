@@ -21,7 +21,7 @@ namespace PipedriveNet.Generated.V1.Deals.Item.Flow
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public FlowRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/deals/{id}/flow{?all_changes*,items*,limit*,start*}", pathParameters)
+        public FlowRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/deals/{id}/flow{?all_changes*,items,limit*,start*}", pathParameters)
         {
         }
         /// <summary>
@@ -29,7 +29,7 @@ namespace PipedriveNet.Generated.V1.Deals.Item.Flow
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public FlowRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/deals/{id}/flow{?all_changes*,items*,limit*,start*}", rawUrl)
+        public FlowRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/deals/{id}/flow{?all_changes*,items,limit*,start*}", rawUrl)
         {
         }
         /// <summary>
@@ -113,15 +113,15 @@ namespace PipedriveNet.Generated.V1.Deals.Item.Flow
             [QueryParameter("all_changes")]
             public string AllChanges { get; set; }
 #endif
-            /// <summary>A comma-separated string for filtering out item specific updates. (Possible values - call, activity, plannedActivity, change, note, deal, file, dealChange, personChange, organizationChange, follower, dealFollower, personFollower, organizationFollower, participant, comment, mailMessage, mailMessageWithAttachment, invoice, document, marketing_campaign_stat, marketing_status_change).</summary>
+            /// <summary>A comma-separated string for filtering out item specific updates. (Possible values - call, activity, plannedActivity, change, note, deal, file, dealChange, personChange, organizationChange, follower, dealFollower, personFollower, organizationFollower, participant, comment, mailMessage, mailMessageWithAttachment, invoice, document, marketing_campaign_stat, marketing_status_change, email_tracking_preference_change).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("items")]
-            public string? Items { get; set; }
+            public string[]? Items { get; set; }
 #nullable restore
 #else
             [QueryParameter("items")]
-            public string Items { get; set; }
+            public string[] Items { get; set; }
 #endif
             /// <summary>Items shown per page</summary>
             [QueryParameter("limit")]
