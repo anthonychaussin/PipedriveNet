@@ -19,6 +19,14 @@ namespace PipedriveNet.Generated.V2.ActivityFields.Item
         public bool? AddVisibleFlag { get; set; }
         /// <summary>Whether the field is shown in the details view (read-only)</summary>
         public bool? DetailsVisibleFlag { get; set; }
+        /// <summary>Activity types the field is available for. Stored values are kept when a field becomes unavailable for a type and are still returned when reading the activity.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::PipedriveNet.Generated.V2.ActivityFields.Item.WithField_codeGetResponse_data_ui_visibility_show_in_activity_types? ShowInActivityTypes { get; set; }
+#nullable restore
+#else
+        public global::PipedriveNet.Generated.V2.ActivityFields.Item.WithField_codeGetResponse_data_ui_visibility_show_in_activity_types ShowInActivityTypes { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::PipedriveNet.Generated.V2.ActivityFields.Item.WithField_codeGetResponse_data_ui_visibility"/> and sets the default values.
         /// </summary>
@@ -46,6 +54,7 @@ namespace PipedriveNet.Generated.V2.ActivityFields.Item
             {
                 { "add_visible_flag", n => { AddVisibleFlag = n.GetBoolValue(); } },
                 { "details_visible_flag", n => { DetailsVisibleFlag = n.GetBoolValue(); } },
+                { "show_in_activity_types", n => { ShowInActivityTypes = n.GetObjectValue<global::PipedriveNet.Generated.V2.ActivityFields.Item.WithField_codeGetResponse_data_ui_visibility_show_in_activity_types>(global::PipedriveNet.Generated.V2.ActivityFields.Item.WithField_codeGetResponse_data_ui_visibility_show_in_activity_types.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -57,6 +66,7 @@ namespace PipedriveNet.Generated.V2.ActivityFields.Item
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("add_visible_flag", AddVisibleFlag);
             writer.WriteBoolValue("details_visible_flag", DetailsVisibleFlag);
+            writer.WriteObjectValue<global::PipedriveNet.Generated.V2.ActivityFields.Item.WithField_codeGetResponse_data_ui_visibility_show_in_activity_types>("show_in_activity_types", ShowInActivityTypes);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

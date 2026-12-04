@@ -16,6 +16,7 @@ namespace PipedriveNet.Generated.V1.Stages.Item
     public partial class StagesItemRequestBuilder : BaseRequestBuilder
     {
         /// <summary>The deals property</summary>
+        [Obsolete("")]
         public global::PipedriveNet.Generated.V1.Stages.Item.Deals.DealsRequestBuilder Deals
         {
             get => new global::PipedriveNet.Generated.V1.Stages.Item.Deals.DealsRequestBuilder(PathParameters, RequestAdapter);

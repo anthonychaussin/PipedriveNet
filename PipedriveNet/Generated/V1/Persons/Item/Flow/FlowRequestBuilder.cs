@@ -21,7 +21,7 @@ namespace PipedriveNet.Generated.V1.Persons.Item.Flow
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public FlowRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/persons/{id}/flow{?all_changes*,items*,limit*,start*}", pathParameters)
+        public FlowRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/persons/{id}/flow{?all_changes*,items,limit*,start*}", pathParameters)
         {
         }
         /// <summary>
@@ -29,11 +29,11 @@ namespace PipedriveNet.Generated.V1.Persons.Item.Flow
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public FlowRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/persons/{id}/flow{?all_changes*,items*,limit*,start*}", rawUrl)
+        public FlowRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/persons/{id}/flow{?all_changes*,items,limit*,start*}", rawUrl)
         {
         }
         /// <summary>
-        /// Lists updates about a person.&lt;br&gt;If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint&apos;s response will also include updates for the `marketing_status` field.
+        /// Lists updates about a person.&lt;br&gt;If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint&apos;s response will also include updates for the `marketing_status` field.&lt;br&gt;If the company has the Email tracking consent setting enabled, the response can also include updates to `track_open` and `track_click` fields.
         /// </summary>
         /// <returns>A <see cref="global::PipedriveNet.Generated.V1.Persons.Item.Flow.FlowGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -51,7 +51,7 @@ namespace PipedriveNet.Generated.V1.Persons.Item.Flow
             return await RequestAdapter.SendAsync<global::PipedriveNet.Generated.V1.Persons.Item.Flow.FlowGetResponse>(requestInfo, global::PipedriveNet.Generated.V1.Persons.Item.Flow.FlowGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists updates about a person.&lt;br&gt;If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint&apos;s response will also include updates for the `marketing_status` field.
+        /// Lists updates about a person.&lt;br&gt;If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint&apos;s response will also include updates for the `marketing_status` field.&lt;br&gt;If the company has the Email tracking consent setting enabled, the response can also include updates to `track_open` and `track_click` fields.
         /// </summary>
         /// <returns>A <see cref="global::PipedriveNet.Generated.V1.Persons.Item.Flow.FlowResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -70,7 +70,7 @@ namespace PipedriveNet.Generated.V1.Persons.Item.Flow
             return await RequestAdapter.SendAsync<global::PipedriveNet.Generated.V1.Persons.Item.Flow.FlowResponse>(requestInfo, global::PipedriveNet.Generated.V1.Persons.Item.Flow.FlowResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists updates about a person.&lt;br&gt;If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint&apos;s response will also include updates for the `marketing_status` field.
+        /// Lists updates about a person.&lt;br&gt;If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint&apos;s response will also include updates for the `marketing_status` field.&lt;br&gt;If the company has the Email tracking consent setting enabled, the response can also include updates to `track_open` and `track_click` fields.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -98,7 +98,7 @@ namespace PipedriveNet.Generated.V1.Persons.Item.Flow
             return new global::PipedriveNet.Generated.V1.Persons.Item.Flow.FlowRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists updates about a person.&lt;br&gt;If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint&apos;s response will also include updates for the `marketing_status` field.
+        /// Lists updates about a person.&lt;br&gt;If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint&apos;s response will also include updates for the `marketing_status` field.&lt;br&gt;If the company has the Email tracking consent setting enabled, the response can also include updates to `track_open` and `track_click` fields.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class FlowRequestBuilderGetQueryParameters 
@@ -113,15 +113,15 @@ namespace PipedriveNet.Generated.V1.Persons.Item.Flow
             [QueryParameter("all_changes")]
             public string AllChanges { get; set; }
 #endif
-            /// <summary>A comma-separated string for filtering out item specific updates. (Possible values - call, activity, plannedActivity, change, note, deal, file, dealChange, personChange, organizationChange, follower, dealFollower, personFollower, organizationFollower, participant, comment, mailMessage, mailMessageWithAttachment, invoice, document, marketing_campaign_stat, marketing_status_change).</summary>
+            /// <summary>A comma-separated string for filtering out item specific updates. (Possible values - call, activity, plannedActivity, change, note, deal, file, dealChange, personChange, organizationChange, follower, dealFollower, personFollower, organizationFollower, participant, comment, mailMessage, mailMessageWithAttachment, invoice, document, marketing_campaign_stat, marketing_status_change, email_tracking_preference_change).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("items")]
-            public string? Items { get; set; }
+            public string[]? Items { get; set; }
 #nullable restore
 #else
             [QueryParameter("items")]
-            public string Items { get; set; }
+            public string[] Items { get; set; }
 #endif
             /// <summary>Items shown per page</summary>
             [QueryParameter("limit")]

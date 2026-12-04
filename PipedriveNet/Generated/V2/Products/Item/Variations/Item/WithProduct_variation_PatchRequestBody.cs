@@ -22,7 +22,7 @@ namespace PipedriveNet.Generated.V2.Products.Item.Variations.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>Array of objects, each containing: currency (string), price (number), cost (number, optional), direct_cost (number, optional), notes (string, optional). When prices is omitted altogether, a default price of 0, a default cost of 0, a default direct_cost of 0 and the user&apos;s default currency will be assigned.</summary>
+        /// <summary>Array of prices of the product variation. When prices is omitted altogether, a default price of 0, a default cost of 0, a default direct_cost of 0 and the user&apos;s default currency will be assigned.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::PipedriveNet.Generated.V2.Products.Item.Variations.Item.WithProduct_variation_PatchRequestBody_prices>? Prices { get; set; }

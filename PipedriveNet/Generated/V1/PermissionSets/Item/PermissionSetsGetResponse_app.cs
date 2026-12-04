@@ -27,5 +27,13 @@ namespace PipedriveNet.Generated.V1.PermissionSets.Item
         #pragma warning disable CS1591
         Account_settings,
         #pragma warning restore CS1591
+        [EnumMember(Value = "partnership")]
+        #pragma warning disable CS1591
+        Partnership,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "nova")]
+        #pragma warning disable CS1591
+        Nova,
+        #pragma warning restore CS1591
     }
 }

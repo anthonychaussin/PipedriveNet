@@ -22,14 +22,8 @@ namespace PipedriveNet.Generated.V2.Organizations.Item
 #else
         public global::PipedriveNet.Generated.V2.Organizations.Item.OrganizationsPatchRequestBody_address Address { get; set; }
 #endif
-        /// <summary>The creation date and time of the organization</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? AddTime { get; set; }
-#nullable restore
-#else
-        public string AddTime { get; set; }
-#endif
+        /// <summary>The annual revenue of the organization</summary>
+        public int? AnnualRevenue { get; set; }
         /// <summary>An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to `null`. For multi-option fields (field type `set`), use `null` to clear the selection — sending an empty array `[]` is not supported and will result in a validation error.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -38,6 +32,10 @@ namespace PipedriveNet.Generated.V2.Organizations.Item
 #else
         public global::PipedriveNet.Generated.V2.Organizations.Item.OrganizationsPatchRequestBody_custom_fields CustomFields { get; set; }
 #endif
+        /// <summary>The number of employees in the organization</summary>
+        public int? EmployeeCount { get; set; }
+        /// <summary>The industry the organization belongs to</summary>
+        public int? Industry { get; set; }
         /// <summary>The IDs of labels assigned to the organization</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -45,6 +43,14 @@ namespace PipedriveNet.Generated.V2.Organizations.Item
 #nullable restore
 #else
         public List<int?> LabelIds { get; set; }
+#endif
+        /// <summary>The LinkedIn profile URL of the organization</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Linkedin { get; set; }
+#nullable restore
+#else
+        public string Linkedin { get; set; }
 #endif
         /// <summary>The name of the organization</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -56,16 +62,16 @@ namespace PipedriveNet.Generated.V2.Organizations.Item
 #endif
         /// <summary>The ID of the user who owns the organization</summary>
         public int? OwnerId { get; set; }
-        /// <summary>The last updated date and time of the organization</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UpdateTime { get; set; }
-#nullable restore
-#else
-        public string UpdateTime { get; set; }
-#endif
         /// <summary>The visibility of the organization</summary>
         public int? VisibleTo { get; set; }
+        /// <summary>The website of the organization</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Website { get; set; }
+#nullable restore
+#else
+        public string Website { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::PipedriveNet.Generated.V2.Organizations.Item.OrganizationsPatchRequestBody"/> and sets the default values.
         /// </summary>
@@ -91,14 +97,17 @@ namespace PipedriveNet.Generated.V2.Organizations.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "add_time", n => { AddTime = n.GetStringValue(); } },
                 { "address", n => { Address = n.GetObjectValue<global::PipedriveNet.Generated.V2.Organizations.Item.OrganizationsPatchRequestBody_address>(global::PipedriveNet.Generated.V2.Organizations.Item.OrganizationsPatchRequestBody_address.CreateFromDiscriminatorValue); } },
+                { "annual_revenue", n => { AnnualRevenue = n.GetIntValue(); } },
                 { "custom_fields", n => { CustomFields = n.GetObjectValue<global::PipedriveNet.Generated.V2.Organizations.Item.OrganizationsPatchRequestBody_custom_fields>(global::PipedriveNet.Generated.V2.Organizations.Item.OrganizationsPatchRequestBody_custom_fields.CreateFromDiscriminatorValue); } },
+                { "employee_count", n => { EmployeeCount = n.GetIntValue(); } },
+                { "industry", n => { Industry = n.GetIntValue(); } },
                 { "label_ids", n => { LabelIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "linkedin", n => { Linkedin = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "owner_id", n => { OwnerId = n.GetIntValue(); } },
-                { "update_time", n => { UpdateTime = n.GetStringValue(); } },
                 { "visible_to", n => { VisibleTo = n.GetIntValue(); } },
+                { "website", n => { Website = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -109,13 +118,16 @@ namespace PipedriveNet.Generated.V2.Organizations.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::PipedriveNet.Generated.V2.Organizations.Item.OrganizationsPatchRequestBody_address>("address", Address);
-            writer.WriteStringValue("add_time", AddTime);
+            writer.WriteIntValue("annual_revenue", AnnualRevenue);
             writer.WriteObjectValue<global::PipedriveNet.Generated.V2.Organizations.Item.OrganizationsPatchRequestBody_custom_fields>("custom_fields", CustomFields);
+            writer.WriteIntValue("employee_count", EmployeeCount);
+            writer.WriteIntValue("industry", Industry);
             writer.WriteCollectionOfPrimitiveValues<int?>("label_ids", LabelIds);
+            writer.WriteStringValue("linkedin", Linkedin);
             writer.WriteStringValue("name", Name);
             writer.WriteIntValue("owner_id", OwnerId);
-            writer.WriteStringValue("update_time", UpdateTime);
             writer.WriteIntValue("visible_to", VisibleTo);
+            writer.WriteStringValue("website", Website);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

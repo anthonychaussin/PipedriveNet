@@ -16,7 +16,7 @@ namespace PipedriveNet.Generated.V1.Persons
     public partial class PersonsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the PipedriveNet.Generated.V1.persons.item collection</summary>
-        /// <param name="position">The ID of the person</param>
+        /// <param name="position">The unique ID of the person</param>
         /// <returns>A <see cref="global::PipedriveNet.Generated.V1.Persons.Item.PersonsItemRequestBuilder"/></returns>
         public global::PipedriveNet.Generated.V1.Persons.Item.PersonsItemRequestBuilder this[int position]
         {
@@ -28,7 +28,7 @@ namespace PipedriveNet.Generated.V1.Persons
             }
         }
         /// <summary>Gets an item from the PipedriveNet.Generated.V1.persons.item collection</summary>
-        /// <param name="position">The ID of the person</param>
+        /// <param name="position">The unique ID of the person</param>
         /// <returns>A <see cref="global::PipedriveNet.Generated.V1.Persons.Item.PersonsItemRequestBuilder"/></returns>
         [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
         public global::PipedriveNet.Generated.V1.Persons.Item.PersonsItemRequestBuilder this[string position]

@@ -14,13 +14,13 @@ namespace PipedriveNet.Generated.V2.Persons.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The creation date and time of the person</summary>
+        /// <summary>The birthday of the person. Only accepted when contact sync is enabled for the company; otherwise the request returns 403.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? AddTime { get; set; }
+        public string? Birthday { get; set; }
 #nullable restore
 #else
-        public string AddTime { get; set; }
+        public string Birthday { get; set; }
 #endif
         /// <summary>An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to `null`. For multi-option fields (field type `set`), use `null` to clear the selection — sending an empty array `[]` is not supported and will result in a validation error.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -38,6 +38,30 @@ namespace PipedriveNet.Generated.V2.Persons.Item
 #else
         public List<global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_emails> Emails { get; set; }
 #endif
+        /// <summary>The first name of the person. Cannot be combined with `name`. If sent without `last_name`, the person&apos;s current last name is kept. The value is saved as given, without automatic name splitting.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? FirstName { get; set; }
+#nullable restore
+#else
+        public string FirstName { get; set; }
+#endif
+        /// <summary>The instant messaging accounts of the person. Only accepted when contact sync is enabled for the company; otherwise the request returns 403.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_im>? Im { get; set; }
+#nullable restore
+#else
+        public List<global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_im> Im { get; set; }
+#endif
+        /// <summary>The job title of the person. Only accepted when contact sync is enabled for the company; otherwise the request returns 403.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? JobTitle { get; set; }
+#nullable restore
+#else
+        public string JobTitle { get; set; }
+#endif
         /// <summary>The IDs of labels assigned to the person</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -46,15 +70,31 @@ namespace PipedriveNet.Generated.V2.Persons.Item
 #else
         public List<int?> LabelIds { get; set; }
 #endif
+        /// <summary>The last name of the person. Cannot be combined with `name`. If sent without `first_name`, the person&apos;s current first name is kept. The value is saved as given, without automatic name splitting.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LastName { get; set; }
+#nullable restore
+#else
+        public string LastName { get; set; }
+#endif
         /// <summary>If the person does not have a valid email address, then the marketing status is **not set** and `no_consent` is returned for the `marketing_status` value when the new person is created. If the change is forbidden, the status will remain unchanged for every call that tries to modify the marketing status. Please be aware that it is only allowed **once** to change the marketing status from an old status to a new one.&lt;table&gt;&lt;tr&gt;&lt;th&gt;Value&lt;/th&gt;&lt;th&gt;Description&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;`no_consent`&lt;/td&gt;&lt;td&gt;The customer has not given consent to receive any marketing communications&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;`unsubscribed`&lt;/td&gt;&lt;td&gt;The customers have unsubscribed from ALL marketing communications&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;`subscribed`&lt;/td&gt;&lt;td&gt;The customers are subscribed and are counted towards marketing caps&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;`archived`&lt;/td&gt;&lt;td&gt;The customers with `subscribed` status can be moved to `archived` to save consent, but they are not paid for&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</summary>
         public global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_marketing_status? MarketingStatus { get; set; }
-        /// <summary>The name of the person</summary>
+        /// <summary>The name of the person. Cannot be combined with `first_name` or `last_name`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
 #nullable restore
 #else
         public string Name { get; set; }
+#endif
+        /// <summary>Contact sync notes of the person, maximum 10 000 characters. Only accepted when contact sync is enabled for the company; otherwise the request returns 403.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Notes { get; set; }
+#nullable restore
+#else
+        public string Notes { get; set; }
 #endif
         /// <summary>The ID of the organization linked to the person</summary>
         public int? OrgId { get; set; }
@@ -68,14 +108,18 @@ namespace PipedriveNet.Generated.V2.Persons.Item
 #else
         public List<global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_phones> Phones { get; set; }
 #endif
-        /// <summary>The last updated date and time of the person</summary>
+        /// <summary>Postal address of the person, included if contact sync is enabled for the company</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? UpdateTime { get; set; }
+        public global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_postal_address? PostalAddress { get; set; }
 #nullable restore
 #else
-        public string UpdateTime { get; set; }
+        public global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_postal_address PostalAddress { get; set; }
 #endif
+        /// <summary>The email link click tracking consent of the person. Only accepted if the company has the Email tracking consent setting enabled.&lt;table&gt;&lt;tr&gt;&lt;th&gt;Value&lt;/th&gt;&lt;th&gt;Description&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;`no_preference_set`&lt;/td&gt;&lt;td&gt;The person has not set a preference&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;`consent_given`&lt;/td&gt;&lt;td&gt;The person has given consent&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;`consent_declined`&lt;/td&gt;&lt;td&gt;The person has declined consent&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</summary>
+        public global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_track_click? TrackClick { get; set; }
+        /// <summary>The email open tracking consent of the person. Only accepted if the company has the Email tracking consent setting enabled.&lt;table&gt;&lt;tr&gt;&lt;th&gt;Value&lt;/th&gt;&lt;th&gt;Description&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;`no_preference_set`&lt;/td&gt;&lt;td&gt;The person has not set a preference&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;`consent_given`&lt;/td&gt;&lt;td&gt;The person has given consent&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;`consent_declined`&lt;/td&gt;&lt;td&gt;The person has declined consent&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</summary>
+        public global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_track_open? TrackOpen { get; set; }
         /// <summary>The visibility of the person</summary>
         public int? VisibleTo { get; set; }
         /// <summary>
@@ -103,16 +147,23 @@ namespace PipedriveNet.Generated.V2.Persons.Item
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "add_time", n => { AddTime = n.GetStringValue(); } },
+                { "birthday", n => { Birthday = n.GetStringValue(); } },
                 { "custom_fields", n => { CustomFields = n.GetObjectValue<global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_custom_fields>(global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_custom_fields.CreateFromDiscriminatorValue); } },
                 { "emails", n => { Emails = n.GetCollectionOfObjectValues<global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_emails>(global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_emails.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "first_name", n => { FirstName = n.GetStringValue(); } },
+                { "im", n => { Im = n.GetCollectionOfObjectValues<global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_im>(global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_im.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "job_title", n => { JobTitle = n.GetStringValue(); } },
                 { "label_ids", n => { LabelIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "last_name", n => { LastName = n.GetStringValue(); } },
                 { "marketing_status", n => { MarketingStatus = n.GetEnumValue<global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_marketing_status>(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "notes", n => { Notes = n.GetStringValue(); } },
                 { "org_id", n => { OrgId = n.GetIntValue(); } },
                 { "owner_id", n => { OwnerId = n.GetIntValue(); } },
                 { "phones", n => { Phones = n.GetCollectionOfObjectValues<global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_phones>(global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_phones.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "update_time", n => { UpdateTime = n.GetStringValue(); } },
+                { "postal_address", n => { PostalAddress = n.GetObjectValue<global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_postal_address>(global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_postal_address.CreateFromDiscriminatorValue); } },
+                { "track_click", n => { TrackClick = n.GetEnumValue<global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_track_click>(); } },
+                { "track_open", n => { TrackOpen = n.GetEnumValue<global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_track_open>(); } },
                 { "visible_to", n => { VisibleTo = n.GetIntValue(); } },
             };
         }
@@ -123,16 +174,23 @@ namespace PipedriveNet.Generated.V2.Persons.Item
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("add_time", AddTime);
+            writer.WriteStringValue("birthday", Birthday);
             writer.WriteObjectValue<global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_custom_fields>("custom_fields", CustomFields);
             writer.WriteCollectionOfObjectValues<global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_emails>("emails", Emails);
+            writer.WriteStringValue("first_name", FirstName);
+            writer.WriteCollectionOfObjectValues<global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_im>("im", Im);
+            writer.WriteStringValue("job_title", JobTitle);
             writer.WriteCollectionOfPrimitiveValues<int?>("label_ids", LabelIds);
+            writer.WriteStringValue("last_name", LastName);
             writer.WriteEnumValue<global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_marketing_status>("marketing_status", MarketingStatus);
             writer.WriteStringValue("name", Name);
+            writer.WriteStringValue("notes", Notes);
             writer.WriteIntValue("org_id", OrgId);
             writer.WriteIntValue("owner_id", OwnerId);
             writer.WriteCollectionOfObjectValues<global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_phones>("phones", Phones);
-            writer.WriteStringValue("update_time", UpdateTime);
+            writer.WriteObjectValue<global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_postal_address>("postal_address", PostalAddress);
+            writer.WriteEnumValue<global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_track_click>("track_click", TrackClick);
+            writer.WriteEnumValue<global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchRequestBody_track_open>("track_open", TrackOpen);
             writer.WriteIntValue("visible_to", VisibleTo);
             writer.WriteAdditionalData(AdditionalData);
         }

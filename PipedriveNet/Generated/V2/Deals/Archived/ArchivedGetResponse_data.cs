@@ -120,7 +120,7 @@ namespace PipedriveNet.Generated.V2.Deals.Archived
         /// <summary>The ID of the pipeline associated with the deal</summary>
         public int? PipelineId { get; set; }
         /// <summary>The success probability percentage of the deal</summary>
-        public double? Probability { get; set; }
+        public int? Probability { get; set; }
         /// <summary>The ID of the lead if the deal was converted from a lead. Only included when requested via include_fields parameter.</summary>
         public Guid? SourceLeadId { get; set; }
         /// <summary>The last updated date and time of the deal stage</summary>
@@ -216,7 +216,7 @@ namespace PipedriveNet.Generated.V2.Deals.Archived
                 { "owner_id", n => { OwnerId = n.GetIntValue(); } },
                 { "person_id", n => { PersonId = n.GetIntValue(); } },
                 { "pipeline_id", n => { PipelineId = n.GetIntValue(); } },
-                { "probability", n => { Probability = n.GetDoubleValue(); } },
+                { "probability", n => { Probability = n.GetIntValue(); } },
                 { "source_lead_id", n => { SourceLeadId = n.GetGuidValue(); } },
                 { "stage_change_time", n => { StageChangeTime = n.GetStringValue(); } },
                 { "stage_id", n => { StageId = n.GetIntValue(); } },
@@ -257,7 +257,7 @@ namespace PipedriveNet.Generated.V2.Deals.Archived
             writer.WriteIntValue("owner_id", OwnerId);
             writer.WriteIntValue("person_id", PersonId);
             writer.WriteIntValue("pipeline_id", PipelineId);
-            writer.WriteDoubleValue("probability", Probability);
+            writer.WriteIntValue("probability", Probability);
             writer.WriteGuidValue("source_lead_id", SourceLeadId);
             writer.WriteStringValue("stage_change_time", StageChangeTime);
             writer.WriteIntValue("stage_id", StageId);

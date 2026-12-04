@@ -79,6 +79,7 @@ namespace PipedriveNet.Generated.V1
             get => new global::PipedriveNet.Generated.V1.CallLogs.CallLogsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The channels property</summary>
+        [Obsolete("")]
         public global::PipedriveNet.Generated.V1.Channels.ChannelsRequestBuilder Channels
         {
             get => new global::PipedriveNet.Generated.V1.Channels.ChannelsRequestBuilder(PathParameters, RequestAdapter);

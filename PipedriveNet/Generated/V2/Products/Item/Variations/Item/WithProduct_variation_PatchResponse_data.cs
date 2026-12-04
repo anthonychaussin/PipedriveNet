@@ -24,7 +24,7 @@ namespace PipedriveNet.Generated.V2.Products.Item.Variations.Item
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>Array of objects, each containing: product_variation_id (number), currency (string), price (number), cost (number), direct_cost (number) , notes (string)</summary>
+        /// <summary>Array of prices of the product variation</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::PipedriveNet.Generated.V2.Products.Item.Variations.Item.WithProduct_variation_PatchResponse_data_prices>? Prices { get; set; }

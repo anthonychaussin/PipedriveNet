@@ -41,7 +41,6 @@ namespace PipedriveNet.Generated.V1.LegacyTeams.Item.Users
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::PipedriveNet.Generated.V1.LegacyTeams.Item.Users.Users403Error">When receiving a 403 status code</exception>
         /// <exception cref="global::PipedriveNet.Generated.V1.LegacyTeams.Item.Users.Users404Error">When receiving a 404 status code</exception>
-        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::PipedriveNet.Generated.V1.LegacyTeams.Item.Users.UsersDeleteResponse?> DeleteAsUsersDeleteResponseAsync(global::PipedriveNet.Generated.V1.LegacyTeams.Item.Users.UsersDeleteRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -95,7 +94,6 @@ namespace PipedriveNet.Generated.V1.LegacyTeams.Item.Users
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::PipedriveNet.Generated.V1.LegacyTeams.Item.Users.Users404Error">When receiving a 404 status code</exception>
-        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::PipedriveNet.Generated.V1.LegacyTeams.Item.Users.UsersGetResponse?> GetAsUsersGetResponseAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -145,7 +143,6 @@ namespace PipedriveNet.Generated.V1.LegacyTeams.Item.Users
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::PipedriveNet.Generated.V1.LegacyTeams.Item.Users.Users403Error">When receiving a 403 status code</exception>
         /// <exception cref="global::PipedriveNet.Generated.V1.LegacyTeams.Item.Users.Users404Error">When receiving a 404 status code</exception>
-        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::PipedriveNet.Generated.V1.LegacyTeams.Item.Users.UsersPostResponse?> PostAsUsersPostResponseAsync(global::PipedriveNet.Generated.V1.LegacyTeams.Item.Users.UsersPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -198,7 +195,6 @@ namespace PipedriveNet.Generated.V1.LegacyTeams.Item.Users
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToDeleteRequestInformation(global::PipedriveNet.Generated.V1.LegacyTeams.Item.Users.UsersDeleteRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -220,7 +216,6 @@ namespace PipedriveNet.Generated.V1.LegacyTeams.Item.Users
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -241,7 +236,6 @@ namespace PipedriveNet.Generated.V1.LegacyTeams.Item.Users
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPostRequestInformation(global::PipedriveNet.Generated.V1.LegacyTeams.Item.Users.UsersPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -263,7 +257,6 @@ namespace PipedriveNet.Generated.V1.LegacyTeams.Item.Users
         /// </summary>
         /// <returns>A <see cref="global::PipedriveNet.Generated.V1.LegacyTeams.Item.Users.UsersRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
-        [Obsolete("")]
         public global::PipedriveNet.Generated.V1.LegacyTeams.Item.Users.UsersRequestBuilder WithUrl(string rawUrl)
         {
             return new global::PipedriveNet.Generated.V1.LegacyTeams.Item.Users.UsersRequestBuilder(rawUrl, RequestAdapter);

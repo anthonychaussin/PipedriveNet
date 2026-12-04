@@ -114,8 +114,8 @@ namespace PipedriveNet.Generated.V1.Notes.Item.Comments.Item
             writer.WriteStringValue("content", Content);
             writer.WriteStringValue("object_id", ObjectId);
             writer.WriteStringValue("object_type", ObjectType);
-            writer.WriteIntValue("updater_id", UpdaterId);
             writer.WriteStringValue("update_time", UpdateTime);
+            writer.WriteIntValue("updater_id", UpdaterId);
             writer.WriteIntValue("user_id", UserId);
             writer.WriteGuidValue("uuid", Uuid);
             writer.WriteAdditionalData(AdditionalData);

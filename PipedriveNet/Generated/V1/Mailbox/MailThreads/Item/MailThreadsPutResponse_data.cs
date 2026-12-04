@@ -27,8 +27,8 @@ namespace PipedriveNet.Generated.V1.Mailbox.MailThreads.Item
         public DateTimeOffset? AddTime { get; set; }
         /// <summary>Whether all the mail thread messages have been sent</summary>
         public double? AllMessagesSentFlag { get; set; }
-        /// <summary>Whether the mail thread is archived</summary>
-        public double? ArchivedFlag { get; set; }
+        /// <summary>Whether the mail thread is archived. `null` if the mail thread has not been explicitly archived or unarchived in Pipedrive.</summary>
+        public int? ArchivedFlag { get; set; }
         /// <summary>The ID of the deal</summary>
         public int? DealId { get; set; }
         /// <summary>Status of the deal</summary>
@@ -41,7 +41,7 @@ namespace PipedriveNet.Generated.V1.Mailbox.MailThreads.Item
 #endif
         /// <summary>Whether the mail thread is deleted</summary>
         public double? DeletedFlag { get; set; }
-        /// <summary>Parties of the drafted mail thread</summary>
+        /// <summary>Parties of the drafted mail thread. `null` if the mail thread has no drafts.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::PipedriveNet.Generated.V1.Mailbox.MailThreads.Item.MailThreadsPutResponse_data_drafts_parties>? DraftsParties { get; set; }
@@ -177,7 +177,7 @@ namespace PipedriveNet.Generated.V1.Mailbox.MailThreads.Item
                 { "account_id", n => { AccountId = n.GetStringValue(); } },
                 { "add_time", n => { AddTime = n.GetDateTimeOffsetValue(); } },
                 { "all_messages_sent_flag", n => { AllMessagesSentFlag = n.GetDoubleValue(); } },
-                { "archived_flag", n => { ArchivedFlag = n.GetDoubleValue(); } },
+                { "archived_flag", n => { ArchivedFlag = n.GetIntValue(); } },
                 { "deal_id", n => { DealId = n.GetIntValue(); } },
                 { "deal_status", n => { DealStatus = n.GetStringValue(); } },
                 { "deleted_flag", n => { DeletedFlag = n.GetDoubleValue(); } },
@@ -223,7 +223,7 @@ namespace PipedriveNet.Generated.V1.Mailbox.MailThreads.Item
             writer.WriteStringValue("account_id", AccountId);
             writer.WriteDateTimeOffsetValue("add_time", AddTime);
             writer.WriteDoubleValue("all_messages_sent_flag", AllMessagesSentFlag);
-            writer.WriteDoubleValue("archived_flag", ArchivedFlag);
+            writer.WriteIntValue("archived_flag", ArchivedFlag);
             writer.WriteIntValue("deal_id", DealId);
             writer.WriteStringValue("deal_status", DealStatus);
             writer.WriteDoubleValue("deleted_flag", DeletedFlag);

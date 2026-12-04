@@ -26,7 +26,7 @@ namespace PipedriveNet.Generated.V1.Products.Item.Deals
         public string Email { get; set; }
 #endif
         /// <summary>If the creator has a picture or not</summary>
-        public bool? HasPic { get; set; }
+        public int? HasPic { get; set; }
         /// <summary>The ID of the deal creator</summary>
         public int? Id { get; set; }
         /// <summary>The name of the deal creator</summary>
@@ -74,7 +74,7 @@ namespace PipedriveNet.Generated.V1.Products.Item.Deals
             {
                 { "active_flag", n => { ActiveFlag = n.GetBoolValue(); } },
                 { "email", n => { Email = n.GetStringValue(); } },
-                { "has_pic", n => { HasPic = n.GetBoolValue(); } },
+                { "has_pic", n => { HasPic = n.GetIntValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "pic_hash", n => { PicHash = n.GetStringValue(); } },
@@ -90,7 +90,7 @@ namespace PipedriveNet.Generated.V1.Products.Item.Deals
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("active_flag", ActiveFlag);
             writer.WriteStringValue("email", Email);
-            writer.WriteBoolValue("has_pic", HasPic);
+            writer.WriteIntValue("has_pic", HasPic);
             writer.WriteIntValue("id", Id);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("pic_hash", PicHash);

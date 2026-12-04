@@ -31,5 +31,9 @@ namespace PipedriveNet.Generated.V1.Users.Me
         #pragma warning disable CS1591
         Partnership,
         #pragma warning restore CS1591
+        [EnumMember(Value = "nova")]
+        #pragma warning disable CS1591
+        Nova,
+        #pragma warning restore CS1591
     }
 }

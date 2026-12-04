@@ -182,8 +182,8 @@ namespace PipedriveNet.Generated.V1.Recents
             writer.WriteIntValue("id", Id);
             writer.WriteIntValue("last_update_user_id", LastUpdateUserId);
             writer.WriteGuidValue("lead_id", LeadId);
-            writer.WriteObjectValue<global::PipedriveNet.Generated.V1.Recents.RecentsGetResponse_dataMember6_data_organization>("organization", Organization);
             writer.WriteIntValue("org_id", OrgId);
+            writer.WriteObjectValue<global::PipedriveNet.Generated.V1.Recents.RecentsGetResponse_dataMember6_data_organization>("organization", Organization);
             writer.WriteObjectValue<global::PipedriveNet.Generated.V1.Recents.RecentsGetResponse_dataMember6_data_person>("person", Person);
             writer.WriteIntValue("person_id", PersonId);
             writer.WriteBoolValue("pinned_to_deal_flag", PinnedToDealFlag);
