@@ -21,7 +21,7 @@ namespace PipedriveNet.Generated.V1.Organizations.Item.Flow
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public FlowRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{id}/flow{?all_changes*,items*,limit*,start*}", pathParameters)
+        public FlowRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{id}/flow{?all_changes*,items,limit*,start*}", pathParameters)
         {
         }
         /// <summary>
@@ -29,7 +29,7 @@ namespace PipedriveNet.Generated.V1.Organizations.Item.Flow
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public FlowRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{id}/flow{?all_changes*,items*,limit*,start*}", rawUrl)
+        public FlowRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/organizations/{id}/flow{?all_changes*,items,limit*,start*}", rawUrl)
         {
         }
         /// <summary>
@@ -117,11 +117,11 @@ namespace PipedriveNet.Generated.V1.Organizations.Item.Flow
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("items")]
-            public string? Items { get; set; }
+            public string[]? Items { get; set; }
 #nullable restore
 #else
             [QueryParameter("items")]
-            public string Items { get; set; }
+            public string[] Items { get; set; }
 #endif
             /// <summary>Items shown per page</summary>
             [QueryParameter("limit")]
