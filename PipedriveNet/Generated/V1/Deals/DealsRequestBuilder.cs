@@ -19,6 +19,7 @@ namespace PipedriveNet.Generated.V1.Deals
     public partial class DealsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>The archived property</summary>
+        [Obsolete("")]
         public global::PipedriveNet.Generated.V1.Deals.Archived.ArchivedRequestBuilder Archived
         {
             get => new global::PipedriveNet.Generated.V1.Deals.Archived.ArchivedRequestBuilder(PathParameters, RequestAdapter);

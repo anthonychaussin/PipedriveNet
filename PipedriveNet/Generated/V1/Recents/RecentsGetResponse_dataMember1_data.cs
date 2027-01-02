@@ -273,6 +273,8 @@ namespace PipedriveNet.Generated.V1.Recents
 #else
         public string OrgName { get; set; }
 #endif
+        /// <summary>The ID of the Outcome for the activity. The available Outcome values depend on the activity type and can be retrieved using the Activity Fields API. Set to `null` to clear the Outcome.</summary>
+        public int? Outcome { get; set; }
         /// <summary>The name of the user this activity is owned by</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -456,6 +458,7 @@ namespace PipedriveNet.Generated.V1.Recents
                 { "notification_language_id", n => { NotificationLanguageId = n.GetIntValue(); } },
                 { "org_id", n => { OrgId = n.GetIntValue(); } },
                 { "org_name", n => { OrgName = n.GetStringValue(); } },
+                { "outcome", n => { Outcome = n.GetIntValue(); } },
                 { "owner_name", n => { OwnerName = n.GetStringValue(); } },
                 { "participants", n => { Participants = n.GetCollectionOfObjectValues<global::PipedriveNet.Generated.V1.Recents.RecentsGetResponse_dataMember1_data_participants>(global::PipedriveNet.Generated.V1.Recents.RecentsGetResponse_dataMember1_data_participants.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "person_dropbox_bcc", n => { PersonDropboxBcc = n.GetStringValue(); } },
@@ -526,6 +529,7 @@ namespace PipedriveNet.Generated.V1.Recents
             writer.WriteIntValue("notification_language_id", NotificationLanguageId);
             writer.WriteIntValue("org_id", OrgId);
             writer.WriteStringValue("org_name", OrgName);
+            writer.WriteIntValue("outcome", Outcome);
             writer.WriteStringValue("owner_name", OwnerName);
             writer.WriteCollectionOfObjectValues<global::PipedriveNet.Generated.V1.Recents.RecentsGetResponse_dataMember1_data_participants>("participants", Participants);
             writer.WriteStringValue("person_dropbox_bcc", PersonDropboxBcc);

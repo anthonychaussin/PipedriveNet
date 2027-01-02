@@ -141,8 +141,8 @@ namespace PipedriveNet.Generated.V2.Organizations
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::PipedriveNet.Generated.V2.Organizations.OrganizationsGetResponse_data_address>("address", Address);
             writer.WriteStringValue("add_time", AddTime);
+            writer.WriteObjectValue<global::PipedriveNet.Generated.V2.Organizations.OrganizationsGetResponse_data_address>("address", Address);
             writer.WriteIntValue("annual_revenue", AnnualRevenue);
             writer.WriteObjectValue<global::PipedriveNet.Generated.V2.Organizations.OrganizationsGetResponse_data_custom_fields>("custom_fields", CustomFields);
             writer.WriteIntValue("employee_count", EmployeeCount);

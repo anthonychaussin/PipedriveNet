@@ -27,7 +27,7 @@ namespace PipedriveNet.Generated.V2.ItemSearch
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ItemSearchRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/itemSearch?term={term}{&cursor*,exact_match*,fields*,include_fields*,item_types*,limit*,search_for_related_items*}", pathParameters)
+        public ItemSearchRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/itemSearch?term={term}{&cursor*,exact_match*,fields,include_fields,item_types,limit*,search_for_related_items*}", pathParameters)
         {
         }
         /// <summary>
@@ -35,7 +35,7 @@ namespace PipedriveNet.Generated.V2.ItemSearch
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ItemSearchRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/itemSearch?term={term}{&cursor*,exact_match*,fields*,include_fields*,item_types*,limit*,search_for_related_items*}", rawUrl)
+        public ItemSearchRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/itemSearch?term={term}{&cursor*,exact_match*,fields,include_fields,item_types,limit*,search_for_related_items*}", rawUrl)
         {
         }
         /// <summary>
@@ -127,43 +127,64 @@ namespace PipedriveNet.Generated.V2.ItemSearch
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("fields")]
-            public string? Fields { get; set; }
+            public string[]? Fields { get; set; }
 #nullable restore
 #else
             [QueryParameter("fields")]
-            public string Fields { get; set; }
+            public string[] Fields { get; set; }
 #endif
             /// <summary>A comma-separated string array. The fields to perform the search from. Defaults to all. Relevant for each item type are:&lt;br&gt; &lt;table&gt; &lt;tr&gt;&lt;th&gt;&lt;b&gt;Item type&lt;/b&gt;&lt;/th&gt;&lt;th&gt;&lt;b&gt;Field&lt;/b&gt;&lt;/th&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;Deal&lt;/td&gt;&lt;td&gt;`custom_fields`, `notes`, `title`&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;Person&lt;/td&gt;&lt;td&gt;`custom_fields`, `email`, `name`, `notes`, `phone`&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;Organization&lt;/td&gt;&lt;td&gt;`address`, `custom_fields`, `name`, `notes`&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;Product&lt;/td&gt;&lt;td&gt;`code`, `custom_fields`, `name`&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;Lead&lt;/td&gt;&lt;td&gt;`custom_fields`, `notes`, `title`&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;File&lt;/td&gt;&lt;td&gt;`name`&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;Mail attachment&lt;/td&gt;&lt;td&gt;`name`&lt;/td&gt;&lt;/tr&gt; &lt;tr&gt;&lt;td&gt;Project&lt;/td&gt;&lt;td&gt; `custom_fields`, `notes`, `title`, `description` &lt;/td&gt;&lt;/tr&gt; &lt;/table&gt; &lt;br&gt; Only the following custom field types are searchable: `address`, `varchar`, `text`, `varchar_auto`, `double`, `monetary` and `phone`. Read more about searching by custom fields &lt;a href=&quot;https://support.pipedrive.com/en/article/search-finding-what-you-need#searching-by-custom-fields&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;here&lt;/a&gt;.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
             [QueryParameter("fields")]
-            public global::PipedriveNet.Generated.V2.ItemSearch.GetFieldsQueryParameterType? FieldsAsGetFieldsQueryParameterType { get; set; }
+            public global::PipedriveNet.Generated.V2.ItemSearch.GetFieldsQueryParameterType[]? FieldsAsGetFieldsQueryParameterType { get; set; }
+#nullable restore
+#else
+            [QueryParameter("fields")]
+            public global::PipedriveNet.Generated.V2.ItemSearch.GetFieldsQueryParameterType[] FieldsAsGetFieldsQueryParameterType { get; set; }
+#endif
             /// <summary>A comma-separated string array. Supports including optional fields in the results which are not provided by default.</summary>
             [Obsolete("This property is deprecated, use IncludeFieldsAsGetIncludeFieldsQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("include_fields")]
-            public string? IncludeFields { get; set; }
+            public string[]? IncludeFields { get; set; }
 #nullable restore
 #else
             [QueryParameter("include_fields")]
-            public string IncludeFields { get; set; }
+            public string[] IncludeFields { get; set; }
 #endif
             /// <summary>A comma-separated string array. Supports including optional fields in the results which are not provided by default.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
             [QueryParameter("include_fields")]
-            public global::PipedriveNet.Generated.V2.ItemSearch.GetInclude_fieldsQueryParameterType? IncludeFieldsAsGetIncludeFieldsQueryParameterType { get; set; }
+            public global::PipedriveNet.Generated.V2.ItemSearch.GetInclude_fieldsQueryParameterType[]? IncludeFieldsAsGetIncludeFieldsQueryParameterType { get; set; }
+#nullable restore
+#else
+            [QueryParameter("include_fields")]
+            public global::PipedriveNet.Generated.V2.ItemSearch.GetInclude_fieldsQueryParameterType[] IncludeFieldsAsGetIncludeFieldsQueryParameterType { get; set; }
+#endif
             /// <summary>A comma-separated string array. The type of items to perform the search from. Defaults to all.</summary>
             [Obsolete("This property is deprecated, use ItemTypesAsGetItemTypesQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("item_types")]
-            public string? ItemTypes { get; set; }
+            public string[]? ItemTypes { get; set; }
 #nullable restore
 #else
             [QueryParameter("item_types")]
-            public string ItemTypes { get; set; }
+            public string[] ItemTypes { get; set; }
 #endif
             /// <summary>A comma-separated string array. The type of items to perform the search from. Defaults to all.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
             [QueryParameter("item_types")]
-            public global::PipedriveNet.Generated.V2.ItemSearch.GetItem_typesQueryParameterType? ItemTypesAsGetItemTypesQueryParameterType { get; set; }
+            public global::PipedriveNet.Generated.V2.ItemSearch.GetItem_typesQueryParameterType[]? ItemTypesAsGetItemTypesQueryParameterType { get; set; }
+#nullable restore
+#else
+            [QueryParameter("item_types")]
+            public global::PipedriveNet.Generated.V2.ItemSearch.GetItem_typesQueryParameterType[] ItemTypesAsGetItemTypesQueryParameterType { get; set; }
+#endif
             /// <summary>For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 100 is allowed.</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }

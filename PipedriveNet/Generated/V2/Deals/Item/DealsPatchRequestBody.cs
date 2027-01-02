@@ -23,6 +23,16 @@ namespace PipedriveNet.Generated.V2.Deals.Item
 #else
         public string ArchiveTime { get; set; }
 #endif
+        /// <summary>The ID of Marketing channel this deal was created from. Provided value must be one of the channels configured for your company. You can fetch allowed values with &lt;a href=&quot;https://developers.pipedrive.com/docs/api/v1/DealFields#getDealField&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;GET /v1/dealFields&lt;/a&gt;.</summary>
+        public int? Channel { get; set; }
+        /// <summary>The optional ID to further distinguish the Marketing channel.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ChannelId { get; set; }
+#nullable restore
+#else
+        public string ChannelId { get; set; }
+#endif
         /// <summary>The date and time of closing the deal. Can only be set if deal status is won or lost.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -51,7 +61,7 @@ namespace PipedriveNet.Generated.V2.Deals.Item
         public Date? ExpectedCloseDate { get; set; }
         /// <summary>Whether the deal is archived or not</summary>
         public bool? IsArchived { get; set; }
-        /// <summary>Whether the deal is deleted or not</summary>
+        /// <summary>Only used to restore a previously deleted deal. The only accepted value is `false`; omit the field otherwise.</summary>
         public bool? IsDeleted { get; set; }
         /// <summary>The IDs of labels assigned to the deal</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -86,7 +96,7 @@ namespace PipedriveNet.Generated.V2.Deals.Item
         /// <summary>The ID of the pipeline associated with the deal</summary>
         public int? PipelineId { get; set; }
         /// <summary>The success probability percentage of the deal</summary>
-        public double? Probability { get; set; }
+        public int? Probability { get; set; }
         /// <summary>The ID of the deal stage</summary>
         public int? StageId { get; set; }
         /// <summary>The status of the deal</summary>
@@ -143,6 +153,8 @@ namespace PipedriveNet.Generated.V2.Deals.Item
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "archive_time", n => { ArchiveTime = n.GetStringValue(); } },
+                { "channel", n => { Channel = n.GetIntValue(); } },
+                { "channel_id", n => { ChannelId = n.GetStringValue(); } },
                 { "close_time", n => { CloseTime = n.GetStringValue(); } },
                 { "currency", n => { Currency = n.GetStringValue(); } },
                 { "custom_fields", n => { CustomFields = n.GetObjectValue<global::PipedriveNet.Generated.V2.Deals.Item.DealsPatchRequestBody_custom_fields>(global::PipedriveNet.Generated.V2.Deals.Item.DealsPatchRequestBody_custom_fields.CreateFromDiscriminatorValue); } },
@@ -156,7 +168,7 @@ namespace PipedriveNet.Generated.V2.Deals.Item
                 { "owner_id", n => { OwnerId = n.GetIntValue(); } },
                 { "person_id", n => { PersonId = n.GetIntValue(); } },
                 { "pipeline_id", n => { PipelineId = n.GetIntValue(); } },
-                { "probability", n => { Probability = n.GetDoubleValue(); } },
+                { "probability", n => { Probability = n.GetIntValue(); } },
                 { "stage_id", n => { StageId = n.GetIntValue(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
@@ -173,6 +185,8 @@ namespace PipedriveNet.Generated.V2.Deals.Item
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("archive_time", ArchiveTime);
+            writer.WriteIntValue("channel", Channel);
+            writer.WriteStringValue("channel_id", ChannelId);
             writer.WriteStringValue("close_time", CloseTime);
             writer.WriteStringValue("currency", Currency);
             writer.WriteObjectValue<global::PipedriveNet.Generated.V2.Deals.Item.DealsPatchRequestBody_custom_fields>("custom_fields", CustomFields);
@@ -186,7 +200,7 @@ namespace PipedriveNet.Generated.V2.Deals.Item
             writer.WriteIntValue("owner_id", OwnerId);
             writer.WriteIntValue("person_id", PersonId);
             writer.WriteIntValue("pipeline_id", PipelineId);
-            writer.WriteDoubleValue("probability", Probability);
+            writer.WriteIntValue("probability", Probability);
             writer.WriteIntValue("stage_id", StageId);
             writer.WriteStringValue("status", Status);
             writer.WriteStringValue("title", Title);

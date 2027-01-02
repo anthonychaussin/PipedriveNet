@@ -24,6 +24,14 @@ namespace PipedriveNet.Generated.V2.Activities.Item
 #endif
         /// <summary>Whether the activity marks the assignee as busy or not in their calendar</summary>
         public bool? Busy { get; set; }
+        /// <summary>An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to `null`. For multi-option fields (field type `set`), use `null` to clear the selection — sending an empty array `[]` is not supported and will result in a validation error.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::PipedriveNet.Generated.V2.Activities.Item.ActivitiesPatchRequestBody_custom_fields? CustomFields { get; set; }
+#nullable restore
+#else
+        public global::PipedriveNet.Generated.V2.Activities.Item.ActivitiesPatchRequestBody_custom_fields CustomFields { get; set; }
+#endif
         /// <summary>The ID of the deal linked to the activity</summary>
         public int? DealId { get; set; }
         /// <summary>Whether the activity is marked as done or not</summary>
@@ -78,9 +86,11 @@ namespace PipedriveNet.Generated.V2.Activities.Item
 #endif
         /// <summary>The ID of the organization linked to the activity</summary>
         public int? OrgId { get; set; }
+        /// <summary>The ID of the Outcome for the activity. The available Outcome values depend on the activity type and can be retrieved using the Activity Fields API. Set to `null` to clear the Outcome.</summary>
+        public int? Outcome { get; set; }
         /// <summary>The ID of the user who owns the activity</summary>
         public int? OwnerId { get; set; }
-        /// <summary>The participants of the activity</summary>
+        /// <summary>The participants of the activity. Use this to set the activity&apos;s person — a primary participant (`primary: true`) sets `person_id` on the activity.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::PipedriveNet.Generated.V2.Activities.Item.ActivitiesPatchRequestBody_participants>? Participants { get; set; }
@@ -88,8 +98,6 @@ namespace PipedriveNet.Generated.V2.Activities.Item
 #else
         public List<global::PipedriveNet.Generated.V2.Activities.Item.ActivitiesPatchRequestBody_participants> Participants { get; set; }
 #endif
-        /// <summary>The ID of the person linked to the activity</summary>
-        public int? PersonId { get; set; }
         /// <summary>The priority of the activity. Mappable to a specific string using activityFields API.</summary>
         public int? Priority { get; set; }
         /// <summary>The ID of the project linked to the activity</summary>
@@ -145,6 +153,7 @@ namespace PipedriveNet.Generated.V2.Activities.Item
             {
                 { "attendees", n => { Attendees = n.GetCollectionOfObjectValues<global::PipedriveNet.Generated.V2.Activities.Item.ActivitiesPatchRequestBody_attendees>(global::PipedriveNet.Generated.V2.Activities.Item.ActivitiesPatchRequestBody_attendees.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "busy", n => { Busy = n.GetBoolValue(); } },
+                { "custom_fields", n => { CustomFields = n.GetObjectValue<global::PipedriveNet.Generated.V2.Activities.Item.ActivitiesPatchRequestBody_custom_fields>(global::PipedriveNet.Generated.V2.Activities.Item.ActivitiesPatchRequestBody_custom_fields.CreateFromDiscriminatorValue); } },
                 { "deal_id", n => { DealId = n.GetIntValue(); } },
                 { "done", n => { Done = n.GetBoolValue(); } },
                 { "due_date", n => { DueDate = n.GetStringValue(); } },
@@ -154,9 +163,9 @@ namespace PipedriveNet.Generated.V2.Activities.Item
                 { "location", n => { Location = n.GetObjectValue<global::PipedriveNet.Generated.V2.Activities.Item.ActivitiesPatchRequestBody_location>(global::PipedriveNet.Generated.V2.Activities.Item.ActivitiesPatchRequestBody_location.CreateFromDiscriminatorValue); } },
                 { "note", n => { Note = n.GetStringValue(); } },
                 { "org_id", n => { OrgId = n.GetIntValue(); } },
+                { "outcome", n => { Outcome = n.GetIntValue(); } },
                 { "owner_id", n => { OwnerId = n.GetIntValue(); } },
                 { "participants", n => { Participants = n.GetCollectionOfObjectValues<global::PipedriveNet.Generated.V2.Activities.Item.ActivitiesPatchRequestBody_participants>(global::PipedriveNet.Generated.V2.Activities.Item.ActivitiesPatchRequestBody_participants.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "person_id", n => { PersonId = n.GetIntValue(); } },
                 { "priority", n => { Priority = n.GetIntValue(); } },
                 { "project_id", n => { ProjectId = n.GetIntValue(); } },
                 { "public_description", n => { PublicDescription = n.GetStringValue(); } },
@@ -173,6 +182,7 @@ namespace PipedriveNet.Generated.V2.Activities.Item
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::PipedriveNet.Generated.V2.Activities.Item.ActivitiesPatchRequestBody_attendees>("attendees", Attendees);
             writer.WriteBoolValue("busy", Busy);
+            writer.WriteObjectValue<global::PipedriveNet.Generated.V2.Activities.Item.ActivitiesPatchRequestBody_custom_fields>("custom_fields", CustomFields);
             writer.WriteIntValue("deal_id", DealId);
             writer.WriteBoolValue("done", Done);
             writer.WriteStringValue("due_date", DueDate);
@@ -182,9 +192,9 @@ namespace PipedriveNet.Generated.V2.Activities.Item
             writer.WriteObjectValue<global::PipedriveNet.Generated.V2.Activities.Item.ActivitiesPatchRequestBody_location>("location", Location);
             writer.WriteStringValue("note", Note);
             writer.WriteIntValue("org_id", OrgId);
+            writer.WriteIntValue("outcome", Outcome);
             writer.WriteIntValue("owner_id", OwnerId);
             writer.WriteCollectionOfObjectValues<global::PipedriveNet.Generated.V2.Activities.Item.ActivitiesPatchRequestBody_participants>("participants", Participants);
-            writer.WriteIntValue("person_id", PersonId);
             writer.WriteIntValue("priority", Priority);
             writer.WriteIntValue("project_id", ProjectId);
             writer.WriteStringValue("public_description", PublicDescription);

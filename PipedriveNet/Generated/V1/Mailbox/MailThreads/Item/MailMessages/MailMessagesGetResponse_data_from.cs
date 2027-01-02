@@ -31,7 +31,7 @@ namespace PipedriveNet.Generated.V1.Mailbox.MailThreads.Item.MailMessages
         public int? LinkedOrganizationId { get; set; }
         /// <summary>ID of the linked person</summary>
         public int? LinkedPersonId { get; set; }
-        /// <summary>Email of the linked person</summary>
+        /// <summary>Name of the linked person</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LinkedPersonName { get; set; }

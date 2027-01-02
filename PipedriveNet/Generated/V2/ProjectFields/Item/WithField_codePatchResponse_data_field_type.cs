@@ -139,5 +139,9 @@ namespace PipedriveNet.Generated.V2.ProjectFields.Item
         #pragma warning disable CS1591
         Projects_phase,
         #pragma warning restore CS1591
+        [EnumMember(Value = "orgs")]
+        #pragma warning disable CS1591
+        Orgs,
+        #pragma warning restore CS1591
     }
 }

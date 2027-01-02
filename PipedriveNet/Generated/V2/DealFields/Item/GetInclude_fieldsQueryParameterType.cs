@@ -20,21 +20,5 @@ namespace PipedriveNet.Generated.V2.DealFields.Item
         #pragma warning disable CS1591
         Required_fields,
         #pragma warning restore CS1591
-        [EnumMember(Value = "ui_visibility,important_fields")]
-        #pragma warning disable CS1591
-        Ui_visibilityImportant_fields,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "ui_visibility,required_fields")]
-        #pragma warning disable CS1591
-        Ui_visibilityRequired_fields,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "important_fields,required_fields")]
-        #pragma warning disable CS1591
-        Important_fieldsRequired_fields,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "ui_visibility,important_fields,required_fields")]
-        #pragma warning disable CS1591
-        Ui_visibilityImportant_fieldsRequired_fields,
-        #pragma warning restore CS1591
     }
 }

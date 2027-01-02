@@ -21,7 +21,7 @@ namespace PipedriveNet.Generated.V2.Deals.Search
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public SearchRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/deals/search?term={term}{&cursor*,exact_match*,fields*,include_fields*,limit*,organization_id*,person_id*,status*}", pathParameters)
+        public SearchRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/deals/search?term={term}{&cursor*,exact_match*,fields,include_fields,limit*,organization_id*,person_id*,status*}", pathParameters)
         {
         }
         /// <summary>
@@ -29,7 +29,7 @@ namespace PipedriveNet.Generated.V2.Deals.Search
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public SearchRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/deals/search?term={term}{&cursor*,exact_match*,fields*,include_fields*,limit*,organization_id*,person_id*,status*}", rawUrl)
+        public SearchRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/deals/search?term={term}{&cursor*,exact_match*,fields,include_fields,limit*,organization_id*,person_id*,status*}", rawUrl)
         {
         }
         /// <summary>
@@ -121,30 +121,44 @@ namespace PipedriveNet.Generated.V2.Deals.Search
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("fields")]
-            public string? Fields { get; set; }
+            public string[]? Fields { get; set; }
 #nullable restore
 #else
             [QueryParameter("fields")]
-            public string Fields { get; set; }
+            public string[] Fields { get; set; }
 #endif
             /// <summary>A comma-separated string array. The fields to perform the search from. Defaults to all of them. Only the following custom field types are searchable: `address`, `varchar`, `text`, `varchar_auto`, `double`, `monetary` and `phone`. Read more about searching by custom fields &lt;a href=&quot;https://support.pipedrive.com/en/article/search-finding-what-you-need#searching-by-custom-fields&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;here&lt;/a&gt;.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
             [QueryParameter("fields")]
-            public global::PipedriveNet.Generated.V2.Deals.Search.GetFieldsQueryParameterType? FieldsAsGetFieldsQueryParameterType { get; set; }
+            public global::PipedriveNet.Generated.V2.Deals.Search.GetFieldsQueryParameterType[]? FieldsAsGetFieldsQueryParameterType { get; set; }
+#nullable restore
+#else
+            [QueryParameter("fields")]
+            public global::PipedriveNet.Generated.V2.Deals.Search.GetFieldsQueryParameterType[] FieldsAsGetFieldsQueryParameterType { get; set; }
+#endif
             /// <summary>Supports including optional fields in the results which are not provided by default</summary>
             [Obsolete("This property is deprecated, use IncludeFieldsAsGetIncludeFieldsQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("include_fields")]
-            public string? IncludeFields { get; set; }
+            public string[]? IncludeFields { get; set; }
 #nullable restore
 #else
             [QueryParameter("include_fields")]
-            public string IncludeFields { get; set; }
+            public string[] IncludeFields { get; set; }
 #endif
             /// <summary>Supports including optional fields in the results which are not provided by default</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
             [QueryParameter("include_fields")]
-            public global::PipedriveNet.Generated.V2.Deals.Search.GetInclude_fieldsQueryParameterType? IncludeFieldsAsGetIncludeFieldsQueryParameterType { get; set; }
-            /// <summary>For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 500 is allowed.</summary>
+            public global::PipedriveNet.Generated.V2.Deals.Search.GetInclude_fieldsQueryParameterType[]? IncludeFieldsAsGetIncludeFieldsQueryParameterType { get; set; }
+#nullable restore
+#else
+            [QueryParameter("include_fields")]
+            public global::PipedriveNet.Generated.V2.Deals.Search.GetInclude_fieldsQueryParameterType[] IncludeFieldsAsGetIncludeFieldsQueryParameterType { get; set; }
+#endif
+            /// <summary>For pagination, the limit of entries to be returned. If not provided, 100 items will be returned. Please note that a maximum value of 100 is allowed.</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
             /// <summary>Will filter deals by the provided organization ID. The upper limit of found deals associated with the organization is 2000.</summary>

@@ -139,5 +139,13 @@ namespace PipedriveNet.Generated.V2.ActivityFields
         #pragma warning disable CS1591
         Projects_phase,
         #pragma warning restore CS1591
+        [EnumMember(Value = "participants")]
+        #pragma warning disable CS1591
+        Participants,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "attendees")]
+        #pragma warning disable CS1591
+        Attendees,
+        #pragma warning restore CS1591
     }
 }

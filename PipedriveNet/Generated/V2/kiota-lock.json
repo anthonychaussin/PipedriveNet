@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "F5A0093B12123787A44FCDC10FA2C4D8C067AB7D312AA0106DA5115AC3134A4F47D06C15C986AC76B1022AD3621F71F56B1D0466FD9B01E2A66E28ED55820EED",
-  "descriptionLocation": "../../openapi/openapi-v2.yaml",
+  "descriptionHash": "064F9CEA4941DA1A282A3791252A78FC3DEFAD40C02551569AA99D05ED521D534B1F3F9DFD2CDCBF80B1CB47321BEEB6E01472CBAC3FA0CB40B754479E1636E3",
+  "descriptionLocation": "../../pipedrive-openapi-v2.yaml",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.34.1",
+  "kiotaVersion": "1.39.0",
   "clientClassName": "PipedriveApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "PipedriveNet.Generated.V2",

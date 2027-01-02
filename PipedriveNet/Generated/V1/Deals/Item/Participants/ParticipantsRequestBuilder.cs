@@ -59,7 +59,7 @@ namespace PipedriveNet.Generated.V1.Deals.Item.Participants
         {
         }
         /// <summary>
-        /// Lists the participants associated with a deal.&lt;br&gt;If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also return the `data.marketing_status` field.
+        /// Lists the participants associated with a deal.&lt;br&gt;If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also return the `marketing_status` field.
         /// </summary>
         /// <returns>A <see cref="global::PipedriveNet.Generated.V1.Deals.Item.Participants.ParticipantsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -77,7 +77,7 @@ namespace PipedriveNet.Generated.V1.Deals.Item.Participants
             return await RequestAdapter.SendAsync<global::PipedriveNet.Generated.V1.Deals.Item.Participants.ParticipantsGetResponse>(requestInfo, global::PipedriveNet.Generated.V1.Deals.Item.Participants.ParticipantsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists the participants associated with a deal.&lt;br&gt;If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also return the `data.marketing_status` field.
+        /// Lists the participants associated with a deal.&lt;br&gt;If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also return the `marketing_status` field.
         /// </summary>
         /// <returns>A <see cref="global::PipedriveNet.Generated.V1.Deals.Item.Participants.ParticipantsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -137,7 +137,7 @@ namespace PipedriveNet.Generated.V1.Deals.Item.Participants
             return await RequestAdapter.SendAsync<global::PipedriveNet.Generated.V1.Deals.Item.Participants.ParticipantsResponse>(requestInfo, global::PipedriveNet.Generated.V1.Deals.Item.Participants.ParticipantsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists the participants associated with a deal.&lt;br&gt;If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also return the `data.marketing_status` field.
+        /// Lists the participants associated with a deal.&lt;br&gt;If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also return the `marketing_status` field.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -187,7 +187,7 @@ namespace PipedriveNet.Generated.V1.Deals.Item.Participants
             return new global::PipedriveNet.Generated.V1.Deals.Item.Participants.ParticipantsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists the participants associated with a deal.&lt;br&gt;If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also return the `data.marketing_status` field.
+        /// Lists the participants associated with a deal.&lt;br&gt;If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also return the `marketing_status` field.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ParticipantsRequestBuilderGetQueryParameters 

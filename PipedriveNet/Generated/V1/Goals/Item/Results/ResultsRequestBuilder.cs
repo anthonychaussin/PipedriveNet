@@ -21,7 +21,7 @@ namespace PipedriveNet.Generated.V1.Goals.Item.Results
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ResultsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/goals/{id}/results?period.end={period%2Eend}&period.start={period%2Estart}", pathParameters)
+        public ResultsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/goals/{id}/results?period.end={period%2Eend}&period.start={period%2Estart}{&timezone*}", pathParameters)
         {
         }
         /// <summary>
@@ -29,7 +29,7 @@ namespace PipedriveNet.Generated.V1.Goals.Item.Results
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ResultsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/goals/{id}/results?period.end={period%2Eend}&period.start={period%2Estart}", rawUrl)
+        public ResultsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/goals/{id}/results?period.end={period%2Eend}&period.start={period%2Estart}{&timezone*}", rawUrl)
         {
         }
         /// <summary>
@@ -109,6 +109,16 @@ namespace PipedriveNet.Generated.V1.Goals.Item.Results
             /// <summary>The start date of the period for which to find the goal&apos;s progress. Format: YYYY-MM-DD. This date must be the same or after the goal duration start date.</summary>
             [QueryParameter("period%2Estart")]
             public Date? PeriodStart { get; set; }
+            /// <summary>The IANA timezone to use when evaluating period boundaries (e.g. `America/Sao_Paulo`). The start and end of the period are interpreted in this timezone. If omitted, defaults to the timezone of the user making the request.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("timezone")]
+            public string? Timezone { get; set; }
+#nullable restore
+#else
+            [QueryParameter("timezone")]
+            public string Timezone { get; set; }
+#endif
         }
         /// <summary>
         /// Configuration for the request such as headers, query parameters, and middleware options.

@@ -18,7 +18,6 @@ namespace PipedriveNet.Generated.V1.Channels.Item
     public partial class ChannelItemRequestBuilder : BaseRequestBuilder
     {
         /// <summary>The conversations property</summary>
-        [Obsolete("")]
         public global::PipedriveNet.Generated.V1.Channels.Item.Conversations.ConversationsRequestBuilder Conversations
         {
             get => new global::PipedriveNet.Generated.V1.Channels.Item.Conversations.ConversationsRequestBuilder(PathParameters, RequestAdapter);

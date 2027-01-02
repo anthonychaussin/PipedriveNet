@@ -33,7 +33,7 @@ namespace PipedriveNet.Generated.V2.Persons.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PersonsItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/persons/{id}{?custom_fields*,include_fields*,include_labels*,include_option_labels*}", pathParameters)
+        public PersonsItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/persons/{id}{?custom_fields,include_fields,include_labels*,include_option_labels*}", pathParameters)
         {
         }
         /// <summary>
@@ -41,7 +41,7 @@ namespace PipedriveNet.Generated.V2.Persons.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PersonsItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/persons/{id}{?custom_fields*,include_fields*,include_labels*,include_option_labels*}", rawUrl)
+        public PersonsItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/persons/{id}{?custom_fields,include_fields,include_labels*,include_option_labels*}", rawUrl)
         {
         }
         /// <summary>
@@ -82,7 +82,7 @@ namespace PipedriveNet.Generated.V2.Persons.Item
             return await RequestAdapter.SendAsync<global::PipedriveNet.Generated.V2.Persons.Item.PersonsResponse>(requestInfo, global::PipedriveNet.Generated.V2.Persons.Item.PersonsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the details of a specific person. Fields `ims`, `postal_address`, `notes`, `birthday`, and `job_title` are only included if contact sync is enabled for the company.
+        /// Returns the details of a specific person. &lt;br&gt;Fields `ims`, `postal_address`, `notes`, `birthday`, and `job_title` are only included if contact sync is enabled for the company.
         /// </summary>
         /// <returns>A <see cref="global::PipedriveNet.Generated.V2.Persons.Item.PersonsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -100,7 +100,7 @@ namespace PipedriveNet.Generated.V2.Persons.Item
             return await RequestAdapter.SendAsync<global::PipedriveNet.Generated.V2.Persons.Item.PersonsGetResponse>(requestInfo, global::PipedriveNet.Generated.V2.Persons.Item.PersonsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the details of a specific person. Fields `ims`, `postal_address`, `notes`, `birthday`, and `job_title` are only included if contact sync is enabled for the company.
+        /// Returns the details of a specific person. &lt;br&gt;Fields `ims`, `postal_address`, `notes`, `birthday`, and `job_title` are only included if contact sync is enabled for the company.
         /// </summary>
         /// <returns>A <see cref="global::PipedriveNet.Generated.V2.Persons.Item.PersonsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -119,7 +119,7 @@ namespace PipedriveNet.Generated.V2.Persons.Item
             return await RequestAdapter.SendAsync<global::PipedriveNet.Generated.V2.Persons.Item.PersonsResponse>(requestInfo, global::PipedriveNet.Generated.V2.Persons.Item.PersonsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates the properties of a person. &lt;br&gt;If the company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also accept and return the `marketing_status` field.
+        /// Updates the properties of a person. &lt;br&gt;The `im`, `postal_address`, `notes`, `birthday` and `job_title` fields don&apos;t exist by default in Pipedrive and are only created when you set up your contact sync — attempting to set any of them without contact sync enabled returns a 403. &lt;br&gt;If the company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also accept and return the `marketing_status` field. &lt;br&gt;If the company has the Email tracking consent setting enabled, then this endpoint will also accept and return the `track_open` and `track_click` fields. &lt;br&gt;To change the first or last name separately, send `first_name` and/or `last_name` instead of `name`; a part you leave out keeps its current value. Don&apos;t combine them with `name`.
         /// </summary>
         /// <returns>A <see cref="global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -139,7 +139,7 @@ namespace PipedriveNet.Generated.V2.Persons.Item
             return await RequestAdapter.SendAsync<global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchResponse>(requestInfo, global::PipedriveNet.Generated.V2.Persons.Item.PersonsPatchResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates the properties of a person. &lt;br&gt;If the company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also accept and return the `marketing_status` field.
+        /// Updates the properties of a person. &lt;br&gt;The `im`, `postal_address`, `notes`, `birthday` and `job_title` fields don&apos;t exist by default in Pipedrive and are only created when you set up your contact sync — attempting to set any of them without contact sync enabled returns a 403. &lt;br&gt;If the company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also accept and return the `marketing_status` field. &lt;br&gt;If the company has the Email tracking consent setting enabled, then this endpoint will also accept and return the `track_open` and `track_click` fields. &lt;br&gt;To change the first or last name separately, send `first_name` and/or `last_name` instead of `name`; a part you leave out keeps its current value. Don&apos;t combine them with `name`.
         /// </summary>
         /// <returns>A <see cref="global::PipedriveNet.Generated.V2.Persons.Item.PersonsResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -179,7 +179,7 @@ namespace PipedriveNet.Generated.V2.Persons.Item
             return requestInfo;
         }
         /// <summary>
-        /// Returns the details of a specific person. Fields `ims`, `postal_address`, `notes`, `birthday`, and `job_title` are only included if contact sync is enabled for the company.
+        /// Returns the details of a specific person. &lt;br&gt;Fields `ims`, `postal_address`, `notes`, `birthday`, and `job_title` are only included if contact sync is enabled for the company.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -198,7 +198,7 @@ namespace PipedriveNet.Generated.V2.Persons.Item
             return requestInfo;
         }
         /// <summary>
-        /// Updates the properties of a person. &lt;br&gt;If the company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also accept and return the `marketing_status` field.
+        /// Updates the properties of a person. &lt;br&gt;The `im`, `postal_address`, `notes`, `birthday` and `job_title` fields don&apos;t exist by default in Pipedrive and are only created when you set up your contact sync — attempting to set any of them without contact sync enabled returns a 403. &lt;br&gt;If the company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also accept and return the `marketing_status` field. &lt;br&gt;If the company has the Email tracking consent setting enabled, then this endpoint will also accept and return the `track_open` and `track_click` fields. &lt;br&gt;To change the first or last name separately, send `first_name` and/or `last_name` instead of `name`; a part you leave out keeps its current value. Don&apos;t combine them with `name`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -237,7 +237,7 @@ namespace PipedriveNet.Generated.V2.Persons.Item
         {
         }
         /// <summary>
-        /// Returns the details of a specific person. Fields `ims`, `postal_address`, `notes`, `birthday`, and `job_title` are only included if contact sync is enabled for the company.
+        /// Returns the details of a specific person. &lt;br&gt;Fields `ims`, `postal_address`, `notes`, `birthday`, and `job_title` are only included if contact sync is enabled for the company.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PersonsItemRequestBuilderGetQueryParameters 
@@ -246,26 +246,33 @@ namespace PipedriveNet.Generated.V2.Persons.Item
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("custom_fields")]
-            public string? CustomFields { get; set; }
+            public string[]? CustomFields { get; set; }
 #nullable restore
 #else
             [QueryParameter("custom_fields")]
-            public string CustomFields { get; set; }
+            public string[] CustomFields { get; set; }
 #endif
-            /// <summary>Optional comma separated string array of additional fields to include. `marketing_status` and `doi_status` can only be included if the company has marketing app enabled.</summary>
+            /// <summary>Optional comma separated string array of additional fields to include. &lt;br&gt;`marketing_status` and `doi_status` can only be included if the company has marketing app enabled. &lt;br&gt;`track_open` and `track_click` can only be included if the company has the Email tracking consent setting enabled.</summary>
             [Obsolete("This property is deprecated, use IncludeFieldsAsGetIncludeFieldsQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("include_fields")]
-            public string? IncludeFields { get; set; }
+            public string[]? IncludeFields { get; set; }
 #nullable restore
 #else
             [QueryParameter("include_fields")]
-            public string IncludeFields { get; set; }
+            public string[] IncludeFields { get; set; }
 #endif
-            /// <summary>Optional comma separated string array of additional fields to include. `marketing_status` and `doi_status` can only be included if the company has marketing app enabled.</summary>
+            /// <summary>Optional comma separated string array of additional fields to include. &lt;br&gt;`marketing_status` and `doi_status` can only be included if the company has marketing app enabled. &lt;br&gt;`track_open` and `track_click` can only be included if the company has the Email tracking consent setting enabled.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
             [QueryParameter("include_fields")]
-            public global::PipedriveNet.Generated.V2.Persons.Item.GetInclude_fieldsQueryParameterType? IncludeFieldsAsGetIncludeFieldsQueryParameterType { get; set; }
+            public global::PipedriveNet.Generated.V2.Persons.Item.GetInclude_fieldsQueryParameterType[]? IncludeFieldsAsGetIncludeFieldsQueryParameterType { get; set; }
+#nullable restore
+#else
+            [QueryParameter("include_fields")]
+            public global::PipedriveNet.Generated.V2.Persons.Item.GetInclude_fieldsQueryParameterType[] IncludeFieldsAsGetIncludeFieldsQueryParameterType { get; set; }
+#endif
             /// <summary>When provided with &apos;true&apos; value, response will include an array of label objects in the form of &apos;{ id: number, label: string }&apos;</summary>
             [QueryParameter("include_labels")]
             public bool? IncludeLabels { get; set; }

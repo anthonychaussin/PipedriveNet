@@ -44,6 +44,22 @@ namespace PipedriveNet.Generated.V2.ActivityFields.Item
 #else
         public List<global::PipedriveNet.Generated.V2.ActivityFields.Item.WithField_codeGetResponse_data_options> Options { get; set; }
 #endif
+        /// <summary>Activity types for which the field is required when an activity is marked as done (only included when requested via include_fields parameter).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::PipedriveNet.Generated.V2.ActivityFields.Item.WithField_codeGetResponse_data_required_on_completion? RequiredOnCompletion { get; set; }
+#nullable restore
+#else
+        public global::PipedriveNet.Generated.V2.ActivityFields.Item.WithField_codeGetResponse_data_required_on_completion RequiredOnCompletion { get; set; }
+#endif
+        /// <summary>Activity types for which the field is required when an activity is created (only included when requested via include_fields parameter).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::PipedriveNet.Generated.V2.ActivityFields.Item.WithField_codeGetResponse_data_required_on_creation? RequiredOnCreation { get; set; }
+#nullable restore
+#else
+        public global::PipedriveNet.Generated.V2.ActivityFields.Item.WithField_codeGetResponse_data_required_on_creation RequiredOnCreation { get; set; }
+#endif
         /// <summary>Array of subfields for complex field types (address, monetary), null for simple field types</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -91,6 +107,8 @@ namespace PipedriveNet.Generated.V2.ActivityFields.Item
                 { "is_custom_field", n => { IsCustomField = n.GetBoolValue(); } },
                 { "is_optional_response_field", n => { IsOptionalResponseField = n.GetBoolValue(); } },
                 { "options", n => { Options = n.GetCollectionOfObjectValues<global::PipedriveNet.Generated.V2.ActivityFields.Item.WithField_codeGetResponse_data_options>(global::PipedriveNet.Generated.V2.ActivityFields.Item.WithField_codeGetResponse_data_options.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "required_on_completion", n => { RequiredOnCompletion = n.GetObjectValue<global::PipedriveNet.Generated.V2.ActivityFields.Item.WithField_codeGetResponse_data_required_on_completion>(global::PipedriveNet.Generated.V2.ActivityFields.Item.WithField_codeGetResponse_data_required_on_completion.CreateFromDiscriminatorValue); } },
+                { "required_on_creation", n => { RequiredOnCreation = n.GetObjectValue<global::PipedriveNet.Generated.V2.ActivityFields.Item.WithField_codeGetResponse_data_required_on_creation>(global::PipedriveNet.Generated.V2.ActivityFields.Item.WithField_codeGetResponse_data_required_on_creation.CreateFromDiscriminatorValue); } },
                 { "subfields", n => { Subfields = n.GetCollectionOfObjectValues<global::PipedriveNet.Generated.V2.ActivityFields.Item.WithField_codeGetResponse_data_subfields>(global::PipedriveNet.Generated.V2.ActivityFields.Item.WithField_codeGetResponse_data_subfields.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "ui_visibility", n => { UiVisibility = n.GetObjectValue<global::PipedriveNet.Generated.V2.ActivityFields.Item.WithField_codeGetResponse_data_ui_visibility>(global::PipedriveNet.Generated.V2.ActivityFields.Item.WithField_codeGetResponse_data_ui_visibility.CreateFromDiscriminatorValue); } },
             };
@@ -108,6 +126,8 @@ namespace PipedriveNet.Generated.V2.ActivityFields.Item
             writer.WriteBoolValue("is_custom_field", IsCustomField);
             writer.WriteBoolValue("is_optional_response_field", IsOptionalResponseField);
             writer.WriteCollectionOfObjectValues<global::PipedriveNet.Generated.V2.ActivityFields.Item.WithField_codeGetResponse_data_options>("options", Options);
+            writer.WriteObjectValue<global::PipedriveNet.Generated.V2.ActivityFields.Item.WithField_codeGetResponse_data_required_on_completion>("required_on_completion", RequiredOnCompletion);
+            writer.WriteObjectValue<global::PipedriveNet.Generated.V2.ActivityFields.Item.WithField_codeGetResponse_data_required_on_creation>("required_on_creation", RequiredOnCreation);
             writer.WriteCollectionOfObjectValues<global::PipedriveNet.Generated.V2.ActivityFields.Item.WithField_codeGetResponse_data_subfields>("subfields", Subfields);
             writer.WriteObjectValue<global::PipedriveNet.Generated.V2.ActivityFields.Item.WithField_codeGetResponse_data_ui_visibility>("ui_visibility", UiVisibility);
             writer.WriteAdditionalData(AdditionalData);

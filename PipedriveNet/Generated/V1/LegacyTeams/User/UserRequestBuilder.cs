@@ -18,7 +18,6 @@ namespace PipedriveNet.Generated.V1.LegacyTeams.User
         /// <summary>Gets an item from the PipedriveNet.Generated.V1.legacyTeams.user.item collection</summary>
         /// <param name="position">The ID of the user</param>
         /// <returns>A <see cref="global::PipedriveNet.Generated.V1.LegacyTeams.User.Item.UserItemRequestBuilder"/></returns>
-        [Obsolete("")]
         public global::PipedriveNet.Generated.V1.LegacyTeams.User.Item.UserItemRequestBuilder this[int position]
         {
             get

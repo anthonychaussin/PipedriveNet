@@ -58,6 +58,14 @@ namespace PipedriveNet.Generated.V2.Activities
 #endif
         /// <summary>The ID of the user who created the activity</summary>
         public int? CreatorUserId { get; set; }
+        /// <summary>An object where each key represents a custom field. All custom fields are referenced as randomly generated 40-character hashes. To clear a custom field value, set it to `null`. For multi-option fields (field type `set`), use `null` to clear the selection — sending an empty array `[]` is not supported and will result in a validation error.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::PipedriveNet.Generated.V2.Activities.ActivitiesPostResponse_data_custom_fields? CustomFields { get; set; }
+#nullable restore
+#else
+        public global::PipedriveNet.Generated.V2.Activities.ActivitiesPostResponse_data_custom_fields CustomFields { get; set; }
+#endif
         /// <summary>The ID of the deal linked to the activity</summary>
         public int? DealId { get; set; }
         /// <summary>Whether the activity is marked as done or not</summary>
@@ -124,6 +132,8 @@ namespace PipedriveNet.Generated.V2.Activities
 #endif
         /// <summary>The ID of the organization linked to the activity</summary>
         public int? OrgId { get; set; }
+        /// <summary>The ID of the Outcome for the activity. The available Outcome values depend on the activity type and can be retrieved using the Activity Fields API.</summary>
+        public int? Outcome { get; set; }
         /// <summary>The ID of the user who owns the activity</summary>
         public int? OwnerId { get; set; }
         /// <summary>The participants of the activity</summary>
@@ -204,6 +214,7 @@ namespace PipedriveNet.Generated.V2.Activities
                 { "conference_meeting_id", n => { ConferenceMeetingId = n.GetStringValue(); } },
                 { "conference_meeting_url", n => { ConferenceMeetingUrl = n.GetStringValue(); } },
                 { "creator_user_id", n => { CreatorUserId = n.GetIntValue(); } },
+                { "custom_fields", n => { CustomFields = n.GetObjectValue<global::PipedriveNet.Generated.V2.Activities.ActivitiesPostResponse_data_custom_fields>(global::PipedriveNet.Generated.V2.Activities.ActivitiesPostResponse_data_custom_fields.CreateFromDiscriminatorValue); } },
                 { "deal_id", n => { DealId = n.GetIntValue(); } },
                 { "done", n => { Done = n.GetBoolValue(); } },
                 { "due_date", n => { DueDate = n.GetStringValue(); } },
@@ -216,6 +227,7 @@ namespace PipedriveNet.Generated.V2.Activities
                 { "marked_as_done_time", n => { MarkedAsDoneTime = n.GetStringValue(); } },
                 { "note", n => { Note = n.GetStringValue(); } },
                 { "org_id", n => { OrgId = n.GetIntValue(); } },
+                { "outcome", n => { Outcome = n.GetIntValue(); } },
                 { "owner_id", n => { OwnerId = n.GetIntValue(); } },
                 { "participants", n => { Participants = n.GetCollectionOfObjectValues<global::PipedriveNet.Generated.V2.Activities.ActivitiesPostResponse_data_participants>(global::PipedriveNet.Generated.V2.Activities.ActivitiesPostResponse_data_participants.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "person_id", n => { PersonId = n.GetIntValue(); } },
@@ -241,6 +253,7 @@ namespace PipedriveNet.Generated.V2.Activities
             writer.WriteStringValue("conference_meeting_id", ConferenceMeetingId);
             writer.WriteStringValue("conference_meeting_url", ConferenceMeetingUrl);
             writer.WriteIntValue("creator_user_id", CreatorUserId);
+            writer.WriteObjectValue<global::PipedriveNet.Generated.V2.Activities.ActivitiesPostResponse_data_custom_fields>("custom_fields", CustomFields);
             writer.WriteIntValue("deal_id", DealId);
             writer.WriteBoolValue("done", Done);
             writer.WriteStringValue("due_date", DueDate);
@@ -253,6 +266,7 @@ namespace PipedriveNet.Generated.V2.Activities
             writer.WriteStringValue("marked_as_done_time", MarkedAsDoneTime);
             writer.WriteStringValue("note", Note);
             writer.WriteIntValue("org_id", OrgId);
+            writer.WriteIntValue("outcome", Outcome);
             writer.WriteIntValue("owner_id", OwnerId);
             writer.WriteCollectionOfObjectValues<global::PipedriveNet.Generated.V2.Activities.ActivitiesPostResponse_data_participants>("participants", Participants);
             writer.WriteIntValue("person_id", PersonId);

@@ -21,7 +21,7 @@ namespace PipedriveNet.Generated.V1.Leads.Search
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public SearchRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/leads/search?term={term}{&exact_match*,fields*,include_fields*,limit*,organization_id*,person_id*,start*}", pathParameters)
+        public SearchRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/leads/search?term={term}{&exact_match*,fields,include_fields,limit*,organization_id*,person_id*,start*}", pathParameters)
         {
         }
         /// <summary>
@@ -29,7 +29,7 @@ namespace PipedriveNet.Generated.V1.Leads.Search
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public SearchRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/leads/search?term={term}{&exact_match*,fields*,include_fields*,limit*,organization_id*,person_id*,start*}", rawUrl)
+        public SearchRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/leads/search?term={term}{&exact_match*,fields,include_fields,limit*,organization_id*,person_id*,start*}", rawUrl)
         {
         }
         /// <summary>
@@ -111,29 +111,43 @@ namespace PipedriveNet.Generated.V1.Leads.Search
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("fields")]
-            public string? Fields { get; set; }
+            public string[]? Fields { get; set; }
 #nullable restore
 #else
             [QueryParameter("fields")]
-            public string Fields { get; set; }
+            public string[] Fields { get; set; }
 #endif
             /// <summary>A comma-separated string array. The fields to perform the search from. Defaults to all of them.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
             [QueryParameter("fields")]
-            public global::PipedriveNet.Generated.V1.Leads.Search.GetFieldsQueryParameterType? FieldsAsGetFieldsQueryParameterType { get; set; }
+            public global::PipedriveNet.Generated.V1.Leads.Search.GetFieldsQueryParameterType[]? FieldsAsGetFieldsQueryParameterType { get; set; }
+#nullable restore
+#else
+            [QueryParameter("fields")]
+            public global::PipedriveNet.Generated.V1.Leads.Search.GetFieldsQueryParameterType[] FieldsAsGetFieldsQueryParameterType { get; set; }
+#endif
             /// <summary>Supports including optional fields in the results which are not provided by default</summary>
             [Obsolete("This property is deprecated, use IncludeFieldsAsGetIncludeFieldsQueryParameterType instead")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("include_fields")]
-            public string? IncludeFields { get; set; }
+            public string[]? IncludeFields { get; set; }
 #nullable restore
 #else
             [QueryParameter("include_fields")]
-            public string IncludeFields { get; set; }
+            public string[] IncludeFields { get; set; }
 #endif
             /// <summary>Supports including optional fields in the results which are not provided by default</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
             [QueryParameter("include_fields")]
-            public global::PipedriveNet.Generated.V1.Leads.Search.GetInclude_fieldsQueryParameterType? IncludeFieldsAsGetIncludeFieldsQueryParameterType { get; set; }
+            public global::PipedriveNet.Generated.V1.Leads.Search.GetInclude_fieldsQueryParameterType[]? IncludeFieldsAsGetIncludeFieldsQueryParameterType { get; set; }
+#nullable restore
+#else
+            [QueryParameter("include_fields")]
+            public global::PipedriveNet.Generated.V1.Leads.Search.GetInclude_fieldsQueryParameterType[] IncludeFieldsAsGetIncludeFieldsQueryParameterType { get; set; }
+#endif
             /// <summary>Items shown per page</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }

@@ -18,7 +18,6 @@ namespace PipedriveNet.Generated.V1.LegacyTeams.Item
     public partial class LegacyTeamsItemRequestBuilder : BaseRequestBuilder
     {
         /// <summary>The users property</summary>
-        [Obsolete("")]
         public global::PipedriveNet.Generated.V1.LegacyTeams.Item.Users.UsersRequestBuilder Users
         {
             get => new global::PipedriveNet.Generated.V1.LegacyTeams.Item.Users.UsersRequestBuilder(PathParameters, RequestAdapter);
@@ -46,7 +45,6 @@ namespace PipedriveNet.Generated.V1.LegacyTeams.Item
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::PipedriveNet.Generated.V1.LegacyTeams.Item.LegacyTeams404Error">When receiving a 404 status code</exception>
-        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::PipedriveNet.Generated.V1.LegacyTeams.Item.LegacyTeamsGetResponse?> GetAsLegacyTeamsGetResponseAsync(Action<RequestConfiguration<global::PipedriveNet.Generated.V1.LegacyTeams.Item.LegacyTeamsItemRequestBuilder.LegacyTeamsItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -96,7 +94,6 @@ namespace PipedriveNet.Generated.V1.LegacyTeams.Item
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::PipedriveNet.Generated.V1.LegacyTeams.Item.LegacyTeams403Error">When receiving a 403 status code</exception>
         /// <exception cref="global::PipedriveNet.Generated.V1.LegacyTeams.Item.LegacyTeams404Error">When receiving a 404 status code</exception>
-        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::PipedriveNet.Generated.V1.LegacyTeams.Item.LegacyTeamsPutResponse?> PutAsLegacyTeamsPutResponseAsync(global::PipedriveNet.Generated.V1.LegacyTeams.Item.LegacyTeamsPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -148,7 +145,6 @@ namespace PipedriveNet.Generated.V1.LegacyTeams.Item
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::PipedriveNet.Generated.V1.LegacyTeams.Item.LegacyTeamsItemRequestBuilder.LegacyTeamsItemRequestBuilderGetQueryParameters>>? requestConfiguration = default)
@@ -169,7 +165,6 @@ namespace PipedriveNet.Generated.V1.LegacyTeams.Item
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPutRequestInformation(global::PipedriveNet.Generated.V1.LegacyTeams.Item.LegacyTeamsPutRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -191,7 +186,6 @@ namespace PipedriveNet.Generated.V1.LegacyTeams.Item
         /// </summary>
         /// <returns>A <see cref="global::PipedriveNet.Generated.V1.LegacyTeams.Item.LegacyTeamsItemRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
-        [Obsolete("")]
         public global::PipedriveNet.Generated.V1.LegacyTeams.Item.LegacyTeamsItemRequestBuilder WithUrl(string rawUrl)
         {
             return new global::PipedriveNet.Generated.V1.LegacyTeams.Item.LegacyTeamsItemRequestBuilder(rawUrl, RequestAdapter);

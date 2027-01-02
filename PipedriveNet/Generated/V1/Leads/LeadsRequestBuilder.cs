@@ -219,8 +219,7 @@ namespace PipedriveNet.Generated.V1.Leads
             /// <summary>If supplied, only leads matching the given person will be returned. However, `filter_id` takes precedence over `person_id` when supplied.</summary>
             [QueryParameter("person_id")]
             public int? PersonId { get; set; }
-            /// <summary>The field names and sorting mode separated by a comma (`field_name_1 ASC`, `field_name_2 DESC`). Only first-level field keys are supported (no nested keys).</summary>
-            [Obsolete("This property is deprecated, use SortAsGetSortQueryParameterType instead")]
+            /// <summary>The field names and sorting mode separated by a comma (`field_name_1 ASC`, `field_name_2 DESC`). Only first-level field keys are supported (no nested keys). Supported fields: id, title, owner_id, creator_id, label_ids, value, source_name, was_seen, expected_close_date, next_activity_id, add_time, update_time, visible_to, and custom fields.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("sort")]
@@ -230,9 +229,6 @@ namespace PipedriveNet.Generated.V1.Leads
             [QueryParameter("sort")]
             public string Sort { get; set; }
 #endif
-            /// <summary>The field names and sorting mode separated by a comma (`field_name_1 ASC`, `field_name_2 DESC`). Only first-level field keys are supported (no nested keys).</summary>
-            [QueryParameter("sort")]
-            public global::PipedriveNet.Generated.V1.Leads.GetSortQueryParameterType? SortAsGetSortQueryParameterType { get; set; }
             /// <summary>For pagination, the position that represents the first result for the page</summary>
             [QueryParameter("start")]
             public int? Start { get; set; }

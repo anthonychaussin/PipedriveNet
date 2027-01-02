@@ -128,6 +128,10 @@ namespace PipedriveNet.Generated.V2.Persons
 #else
         public global::PipedriveNet.Generated.V2.Persons.PersonsPostResponse_data_postal_address PostalAddress { get; set; }
 #endif
+        /// <summary>The email link click tracking consent of the person, included if the company has the Email tracking consent setting enabled</summary>
+        public global::PipedriveNet.Generated.V2.Persons.PersonsPostResponse_data_track_click? TrackClick { get; set; }
+        /// <summary>The email open tracking consent of the person, included if the company has the Email tracking consent setting enabled</summary>
+        public global::PipedriveNet.Generated.V2.Persons.PersonsPostResponse_data_track_open? TrackOpen { get; set; }
         /// <summary>The last updated date and time of the person</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -181,6 +185,8 @@ namespace PipedriveNet.Generated.V2.Persons
                 { "phones", n => { Phones = n.GetCollectionOfObjectValues<global::PipedriveNet.Generated.V2.Persons.PersonsPostResponse_data_phones>(global::PipedriveNet.Generated.V2.Persons.PersonsPostResponse_data_phones.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "picture_id", n => { PictureId = n.GetIntValue(); } },
                 { "postal_address", n => { PostalAddress = n.GetObjectValue<global::PipedriveNet.Generated.V2.Persons.PersonsPostResponse_data_postal_address>(global::PipedriveNet.Generated.V2.Persons.PersonsPostResponse_data_postal_address.CreateFromDiscriminatorValue); } },
+                { "track_click", n => { TrackClick = n.GetEnumValue<global::PipedriveNet.Generated.V2.Persons.PersonsPostResponse_data_track_click>(); } },
+                { "track_open", n => { TrackOpen = n.GetEnumValue<global::PipedriveNet.Generated.V2.Persons.PersonsPostResponse_data_track_open>(); } },
                 { "update_time", n => { UpdateTime = n.GetStringValue(); } },
                 { "visible_to", n => { VisibleTo = n.GetIntValue(); } },
             };
@@ -210,6 +216,8 @@ namespace PipedriveNet.Generated.V2.Persons
             writer.WriteCollectionOfObjectValues<global::PipedriveNet.Generated.V2.Persons.PersonsPostResponse_data_phones>("phones", Phones);
             writer.WriteIntValue("picture_id", PictureId);
             writer.WriteObjectValue<global::PipedriveNet.Generated.V2.Persons.PersonsPostResponse_data_postal_address>("postal_address", PostalAddress);
+            writer.WriteEnumValue<global::PipedriveNet.Generated.V2.Persons.PersonsPostResponse_data_track_click>("track_click", TrackClick);
+            writer.WriteEnumValue<global::PipedriveNet.Generated.V2.Persons.PersonsPostResponse_data_track_open>("track_open", TrackOpen);
             writer.WriteStringValue("update_time", UpdateTime);
             writer.WriteIntValue("visible_to", VisibleTo);
             writer.WriteAdditionalData(AdditionalData);

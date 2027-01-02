@@ -112,8 +112,8 @@ namespace PipedriveNet.Generated.V1.Deals.Item.Participants
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("active_flag", ActiveFlag);
-            writer.WriteObjectValue<global::PipedriveNet.Generated.V1.Deals.Item.Participants.ParticipantsGetResponse_data_added_by_user_id>("added_by_user_id", AddedByUserId);
             writer.WriteStringValue("add_time", AddTime);
+            writer.WriteObjectValue<global::PipedriveNet.Generated.V1.Deals.Item.Participants.ParticipantsGetResponse_data_added_by_user_id>("added_by_user_id", AddedByUserId);
             writer.WriteIntValue("id", Id);
             writer.WriteObjectValue<global::PipedriveNet.Generated.V1.Deals.Item.Participants.ParticipantsGetResponse_data_person>("person", Person);
             writer.WriteObjectValue<global::PipedriveNet.Generated.V1.Deals.Item.Participants.ParticipantsGetResponse_data_person_id>("person_id", PersonId);

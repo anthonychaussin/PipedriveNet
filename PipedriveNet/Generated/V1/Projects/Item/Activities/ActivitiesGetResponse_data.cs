@@ -177,6 +177,8 @@ namespace PipedriveNet.Generated.V1.Projects.Item.Activities
 #endif
         /// <summary>The ID of the organization this activity is associated with</summary>
         public int? OrgId { get; set; }
+        /// <summary>The ID of the Outcome for the activity. The available Outcome values depend on the activity type and can be retrieved using the Activity Fields API. Set to `null` to clear the Outcome.</summary>
+        public int? Outcome { get; set; }
         /// <summary>The ID of the person this activity is associated with</summary>
         public int? PersonId { get; set; }
         /// <summary>The ID of the project this activity is associated with</summary>
@@ -277,6 +279,7 @@ namespace PipedriveNet.Generated.V1.Projects.Item.Activities
                 { "location_subpremise", n => { LocationSubpremise = n.GetStringValue(); } },
                 { "marked_as_done_time", n => { MarkedAsDoneTime = n.GetStringValue(); } },
                 { "org_id", n => { OrgId = n.GetIntValue(); } },
+                { "outcome", n => { Outcome = n.GetIntValue(); } },
                 { "person_id", n => { PersonId = n.GetIntValue(); } },
                 { "project_id", n => { ProjectId = n.GetIntValue(); } },
                 { "public_description", n => { PublicDescription = n.GetStringValue(); } },
@@ -322,6 +325,7 @@ namespace PipedriveNet.Generated.V1.Projects.Item.Activities
             writer.WriteStringValue("location_subpremise", LocationSubpremise);
             writer.WriteStringValue("marked_as_done_time", MarkedAsDoneTime);
             writer.WriteIntValue("org_id", OrgId);
+            writer.WriteIntValue("outcome", Outcome);
             writer.WriteIntValue("person_id", PersonId);
             writer.WriteIntValue("project_id", ProjectId);
             writer.WriteStringValue("public_description", PublicDescription);

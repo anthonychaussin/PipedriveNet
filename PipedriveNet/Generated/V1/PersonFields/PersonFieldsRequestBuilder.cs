@@ -96,7 +96,7 @@ namespace PipedriveNet.Generated.V1.PersonFields
             return await RequestAdapter.SendAsync<global::PipedriveNet.Generated.V1.PersonFields.PersonFieldsResponse>(requestInfo, global::PipedriveNet.Generated.V1.PersonFields.PersonFieldsResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns data about all person fields.&lt;br&gt;If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also return the `data.marketing_status` field.
+        /// Returns data about all person fields.&lt;br&gt;If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also return the `marketing_status` field.&lt;br&gt;If the company has the Email tracking consent setting enabled, then this endpoint will also return the `track_open` and `track_click` fields.
         /// </summary>
         /// <returns>A <see cref="global::PipedriveNet.Generated.V1.PersonFields.PersonFieldsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -114,7 +114,7 @@ namespace PipedriveNet.Generated.V1.PersonFields
             return await RequestAdapter.SendAsync<global::PipedriveNet.Generated.V1.PersonFields.PersonFieldsGetResponse>(requestInfo, global::PipedriveNet.Generated.V1.PersonFields.PersonFieldsGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns data about all person fields.&lt;br&gt;If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also return the `data.marketing_status` field.
+        /// Returns data about all person fields.&lt;br&gt;If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also return the `marketing_status` field.&lt;br&gt;If the company has the Email tracking consent setting enabled, then this endpoint will also return the `track_open` and `track_click` fields.
         /// </summary>
         /// <returns>A <see cref="global::PipedriveNet.Generated.V1.PersonFields.PersonFieldsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -193,7 +193,7 @@ namespace PipedriveNet.Generated.V1.PersonFields
             return requestInfo;
         }
         /// <summary>
-        /// Returns data about all person fields.&lt;br&gt;If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also return the `data.marketing_status` field.
+        /// Returns data about all person fields.&lt;br&gt;If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also return the `marketing_status` field.&lt;br&gt;If the company has the Email tracking consent setting enabled, then this endpoint will also return the `track_open` and `track_click` fields.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -252,11 +252,11 @@ namespace PipedriveNet.Generated.V1.PersonFields
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("ids")]
-            public string? Ids { get; set; }
+            public int?[]? Ids { get; set; }
 #nullable restore
 #else
             [QueryParameter("ids")]
-            public string Ids { get; set; }
+            public int?[] Ids { get; set; }
 #endif
         }
         /// <summary>
@@ -268,7 +268,7 @@ namespace PipedriveNet.Generated.V1.PersonFields
         {
         }
         /// <summary>
-        /// Returns data about all person fields.&lt;br&gt;If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also return the `data.marketing_status` field.
+        /// Returns data about all person fields.&lt;br&gt;If a company uses the [Campaigns product](https://pipedrive.readme.io/docs/campaigns-in-pipedrive-api), then this endpoint will also return the `marketing_status` field.&lt;br&gt;If the company has the Email tracking consent setting enabled, then this endpoint will also return the `track_open` and `track_click` fields.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PersonFieldsRequestBuilderGetQueryParameters 
